@@ -404,6 +404,29 @@ static void *child2Context = &child2Context;
 
 现在你可以运行下，可以输出`fullname`属性的变化。
 
+```
+The full name of First child was change.
+ {
+    kind = 1;
+    new = "Tiffany Trump";
+    old = "Tiffany ";
+}
+
+The full name of First child was change.
+ {
+    kind = 1;
+    new = "Ivana Trump";
+    old = "Tiffany Trump";
+}
+
+The name of the FIRST child was changed.
+ {
+    kind = 1;
+    new = Ivana;
+    old = Tiffany;
+}
+```
+
 
 ##### 3.观察数组
 
@@ -573,6 +596,73 @@ cousins.array {
     );
 }
 ```
+
+##### 手动发送通知
+
+默认情况下，KVO观察到属性变化系统会自动发送通知，但在某些情况下，你可能需要控制何时发送通知。例如：在某些情况下不需要发送通知，或将多个改变合并为一个通知发送。手动发送通知提供了执行此操作的方法。
+
+手动和自动通知并不互斥，已经存在自动通知的类内也可以添加手动通知。你可以通过重写由`NSObject`实现的`automaticallyNotifiesObserversForKey: `类方法来控制特定属性的通知发送，这个方法的参数`key`就是想要手动控制通知的属性，这个方法返回值类型是`BOOL`类型，想要手动控制通知的属性在重写这个类方法时返回`NO`，其他属性由超类来处理。
+
+假设我们现在不想接收`firstName`属性的变化，进入`Children.m`，在实现部分添加下面类方法。
+
+```
++ (BOOL)automaticallyNotifiesObserversForKey:(NSString *)key
+{
+    BOOL automatic = NO;
+    if ([key isEqualToString:@"firstName"])
+    {
+        automatic = NO;
+    } else {
+        automatic = [super automaticallyNotifiesObserversForKey:key];
+    }
+    return automatic;
+}
+```
+
+上面的方法非常简单，暂停`firstName`属性的自动通知；在`else`部分，使用超类调用相同方法，以便让iOS处理所有未在上面显式添加的属性。现在运行你会发现所有`firstName`属性的变化都没有输出。现在只是能够停止特定键对应属性变化的通知，还不能称为手动发送通知。
+
+想要手动发送通知，需要添加`willChangeValueForKey: `和`didChangeValueForKey: `方法。使用时要先调用`willChangeValueForKey: `方法，之后改变属性的值，最后调用`didChangeValueForKey: `方法。
+
+进入`ViewController.m`，在`viewWillAppear: `方法中找到`[self.child1 setValue:@"Tiffany" forKey:@"firstName"];`这一行代码，并用下面三行代码替换。
+
+```
+- (void)viewWillAppear:(BOOL)animated
+{
+    ...
+    // 添加观察者后改变值 验证是否可以观察到值变化
+    [self.child1 willChangeValueForKey:@"firstName"];
+    [self.child1 setValue:@"Tiffany" forKey:@"firstName"];
+    [self.child1 didChangeValueForKey:@"firstName"];
+    ...
+}
+```
+
+现在运行app，`firstName`属性的改变会在控制台输出，也就是我们已经成功手动发送通知。
+
+```
+The name of the FIRST child was changed.
+ {
+    kind = 1;
+    new = Tiffany;
+    old = Jr;
+}
+```
+
+事实上，通知是在调用`didChangeValueForKey: `方法后发送的。如果不想在改变属性值后立即发送通知，可以在改变属性后任何想要发送通知的位置调用`didChangeValueForKey: `方法。例如这个demo中，你可以把`[self.child1 didChangeValueForKey:@"firstName"];`放在程序行代码的最底部，控制台内容输出顺序将会发生变化，这里不再详细说明。
+
+> 如果单个操作导致多个键改变，则必须嵌套更改通知。如下：
+> 
+> ``` 
+>   [self.child1 willChangeValueForKey:@"firstName"];
+>   [self.child1 willChangeValueForKey:@"property"];
+>   self.child1.firstName = @"First";       // 1 不能观察到
+>   self.child1.firstName = @"Second";      // 2 可以观察到
+>   self.child1.property = @"xxx";
+>   [self.child1 didChangeValueForKey:@"firstName"];
+>   [self.child1 didChangeValueForKey:@"property"];
+> ```
+> 
+> 可以把多个手动通知嵌套在一起，每个手动通知只能观察到键最新一次的改变。如上面代码，只有2可以观察到改变，1的改变不能观察到。
 
 最后一定要记得移除观察者。如果视图控制器释放前没有移除观察者，释放时app会崩溃。一般添加观察者在`viewDidLoad`方法、`viewWillAppear:`中，移除观察者可以在`observerValueForKeyPath: ofObject: change: context: `处理完通知后，或`viewWillDisappear:`方法中，也可以在`dealloc`方法中。在这个demo中，我们在`viewWillAppear:`移除观察者。
 
