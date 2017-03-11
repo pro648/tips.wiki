@@ -2,6 +2,7 @@ iOS学习进程中遇到的知识点
 
 - [[iOS中定义属性时的atomic、nonatomic、copy、assign、strong、weak等几个特性的区别]]
 - [[Segue几种类型(Show、Show Detail、Present modally、Present as Popover)的区别]]
+- [[UIAlertController的使用]]
 - [[宏(#define)与常量(const)的使用]]
 - [[数据持久化|iOS数据持久化]]
 - [[委托、通知传值的用法与区别]]

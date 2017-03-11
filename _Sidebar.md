@@ -4,6 +4,8 @@
 
 [[Segue几种类型的区别|Segue几种类型(Show、Show Detail、Present modally、Present as Popover)的区别]]
 
+[[UIAlertController的使用]]
+
 [[宏(#define)与常量(const)的使用]]
 
 [[数据持久化|iOS数据持久化]]
