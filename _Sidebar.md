@@ -6,6 +6,8 @@
 
 [[UIAlertController的使用]]
 
+[[在UIScrollView、UICollectionView和UITableView中添加UIRefreshControl]]
+
 [[手势控制：点击、滑动、平移、捏合、旋转、长按、轻扫]]
 
 [[宏(#define)与常量(const)的使用]]
