@@ -198,7 +198,7 @@ Orange View.Width = 2.0 x Blue View.Width
 
 > 只有当高为固有内容大小时基线才可以正确对齐。如果高被压缩或拉伸，基线将不能正确对齐。
 
-一般在处理`示例4`中的约束时应该使用*Stack View*。*Stack View*提供了一种轻松的方式利用自动布局的功能，而不会引入复杂的约束，在下一篇文章我们将详细介绍*Stack View*的使用。
+一般在处理`示例4`中的约束时应该使用*Stack View*。*Stack View*提供了一种轻松的方式利用自动布局的功能，而不会引入复杂的约束，在下一篇文章我们将详细介绍[*Stack View*的使用](https://github.com/pro648/tips/wiki/Auto-Layout%E4%B8%ADStack-View%E7%9A%84%E4%BD%BF%E7%94%A8)。
 
 ---
 
