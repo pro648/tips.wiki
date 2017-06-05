@@ -35,7 +35,7 @@
 - 特殊字符
 
 ```
-|* ? + [ ] ( ) { } ^ $ | \ . / |
+* ? + [ ] ( ) { } ^ $ | \ . / 
 ```
 
 如果需要匹配这些特殊符号，需要在其前面用`\`标志出。
@@ -86,10 +86,10 @@
 |{n,m}+|匹配n至m次，*Possessive Match*。|
 |(pattern)|匹配*pattern*，并捕获这一匹配的捕获组，该子字符串用于向后引用。|
 |(?:pattern)|匹配*pattern*但不捕获这一匹配的子字符串，也就是说这是一个不捕获匹配，不存储匹配的子字符串用于向后引用，比捕获组高效。|
-|(?=pattern)|正向肯定预查（Look-ahead assertion)。在任何匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配。如：`Windows(?=7|8|8.1|10)`能匹配*Windows10*中的*Windows*，但不能匹配*Windowsxp*中的*Windows*。预查不消耗字符，也就是在一个匹配发生后，在最后一次匹配之后立即开始下一次匹配的搜索，而不是从包含预查的字符之后开始。|
-|(?!pattern)|正向否定预查（ Negative look-ahead assertion)，在任何不匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配。如：`Windows(?!7|8|8.1|10)`能匹配*Windowsxp*中的*Windows*，但不能匹配*Windows10*中的*Windows*。预查不消耗字符。|
-|(?<=pattern)|反向肯定预查（Look-behind assertion)，与正向肯定预查类似，只是方向相反。如：`(?<=xp7|8|8.1|10)Windows`能匹配*7Windows*中的*Windows*，但不能匹配*xpWindows*中的*Windows*。|
-|(?<!pattern)|反向否定查询（Negative Look-behind assertion），与正向否定预查类似，只是方向相反。如：`(?<!7|8|8.1|10)Windows`能匹配*xpWindows*中的*Windows*，但不能匹配*7Windows*中的*Windows*。|
+|(?=pattern)|正向肯定预查（Look-ahead assertion)。在任何匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配。如：`Windows(?=7\|8\|8.1\|10)`能匹配*Windows10*中的*Windows*，但不能匹配*Windowsxp*中的*Windows*。预查不消耗字符，也就是在一个匹配发生后，在最后一次匹配之后立即开始下一次匹配的搜索，而不是从包含预查的字符之后开始。|
+|(?!pattern)|正向否定预查（ Negative look-ahead assertion)，在任何不匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配。如：`Windows(?!7\|8\|8.1\|10)`能匹配*Windowsxp*中的*Windows*，但不能匹配*Windows10*中的*Windows*。预查不消耗字符。|
+|(?<=pattern)|反向肯定预查（Look-behind assertion)，与正向肯定预查类似，只是方向相反。如：`(?<=7\|8\|8.1\|10)Windows`能匹配*7Windows*中的*Windows*，但不能匹配*xpWindows*中的*Windows*。|
+|(?<!pattern)|反向否定查询（Negative Look-behind assertion），与正向否定预查类似，只是方向相反。如：`(?<!7\|8\|8.1\|10)Windows`能匹配*xpWindows*中的*Windows*，但不能匹配*7Windows*中的*Windows*。|
 
 - 其它
 
@@ -104,7 +104,7 @@
 
 |优先级|符号|
 |-----|---|
-|最高|\\|
+|最高| \ |
 |高|( )、(?: )、(?= )、[ ]|
 |中|*、+、?、{n}、{n,}、{n,m}|
 |低|^、$、中介字符|
