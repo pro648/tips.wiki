@@ -84,7 +84,7 @@
 }
 ```
 
-在视图控制器中显示如下：
+点击*Show Alert*按钮，视图控制器显示如下：
 
 ![AlertView](images/AlertControllerAlertDefault.png)
 
@@ -114,7 +114,7 @@
 
 ![AlertBAC](images/AlertControllerBAC.png)
 
-可以看到上面只要有`UIAlertActionStyleCancel`样式的按钮，该按钮总是在最底部，其他按钮顺序由添加顺序决定。如果包含`UIAlertActionStyleDestructive`样式的按钮，一般先添加，以便在第一个位置显示。每一个警报控制器只能包含一个**Cancel**按钮，如果你添加了两个或多个，在运行时会抛出`NSInternalInconsistencyException`的异常。
+可以看到只要上面有`UIAlertActionStyleCancel`样式的按钮，该按钮总是在最底部，其他按钮顺序由添加顺序决定。如果包含`UIAlertActionStyleDestructive`样式的按钮，一般先添加，以便在第一个位置显示。每一个警报控制器只能包含一个**Cancel**按钮，如果你添加了两个或多个，在运行时会抛出`NSInternalInconsistencyException`的异常。
 
 #### 登录文本框
 
@@ -122,7 +122,7 @@
 
 ![Login](images/AlertControllerLoginDemo.png)
 
-为了创建一个上图中的登录框，我们需要为警报控制器添加两个文本框。每一个文本框添加合适的占位符以提示需要输入文本信息，并为需要输入密码的文本框启用安全文本，以确保密码安全。更新后的`showLoginAlertView: `代码如下：
+为创建一个如上图的登录框，我们需要为警报控制器添加两个文本框。每一个文本框添加合适的占位符以提示需要输入文本信息类型，并为需要输入密码的文本框启用安全文本，以确保密码安全。更新后的`showLoginAlertView: `代码如下：
 
 ```
 - (IBAction)showLoginAlertView:(UIButton *)sender
@@ -163,7 +163,7 @@
 }
 ```
 
-上面的代码中，警报控制器中的`UITextField`的顺序由添加顺序决定。
+上面的代码中，警报控制器中`UITextField`的顺序由添加顺序决定。
 
 最后添加按钮，显示警报控制器。
 
@@ -238,7 +238,7 @@ username is pro648, password is x
 
 #### Action Sheet
 
-操作表一般用于为用户提供一组可供选择的操作选项，如删除，恢复等。一般根据设备尺寸大小决定呈现形式，在iPhone上，操作表由底部滑出，在iPad上，操作表以弹出框形式出现。
+操作表一般用于为用户提供一组可供选择的操作选项，如删除、恢复等。一般根据设备尺寸大小决定呈现形式，在iPhone上，操作表由底部滑出，在iPad上，操作表以弹出框形式出现。
 
 创建操作表的方法与警告框类似，唯一不同在于`preferredStyle: `参数的选择。在`showActionSheet: `方法中创建操作表。
 
@@ -283,7 +283,7 @@ username is pro648, password is x
 
 >*** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'Text fields can only be added to an alert controller of style UIAlertControllerStyleAlert'
 
-如上面说到的在iPad中，`Action Sheet`以弹出框的形式呈现。弹出框总是需要一个锚点，锚点可以是源视图，也可以是按钮。在这个demo中，我们用按钮触发弹出框，所以这里将把按钮作为锚点。`showActionSheet: `方法更新后如下：
+如上面说到的，在iPad中`Action Sheet`以弹出框的形式呈现。弹出框总是需要一个锚点，锚点可以是源视图，也可以是按钮。在这个demo中，我们用按钮触发弹出框，所以这里将把按钮作为锚点。`showActionSheet: `方法更新后如下：
 
 ```
 - (IBAction)showActionSheet:(UIButton *)sender
@@ -314,7 +314,9 @@ username is pro648, password is x
 
 #### 退出警报控制器
 
-警报控制器会在用户点击按钮后自动消失，如果需要，也可以在代码中实现手动退出。一般在app进入后台时警告框和选择表并没有退出，我们可以通过在`viewDidLoad`方法中添加[通知中心](https://github.com/pro648/tips/wiki/%E5%A7%94%E6%89%98%E3%80%81%E9%80%9A%E7%9F%A5%E4%BC%A0%E5%80%BC%E7%9A%84%E7%94%A8%E6%B3%95%E4%B8%8E%E5%8C%BA%E5%88%AB)，当观察者接收到app进入后台时，退出警报控制器。
+警报控制器会在用户点击按钮后自动消失，一般在app进入后台时警告框和选择表并没有退出。此时，我们需要通过代码实现退出警报控制器。
+
+在[通知中心](https://github.com/pro648/tips/wiki/%E5%A7%94%E6%89%98%E3%80%81%E9%80%9A%E7%9F%A5%E4%BC%A0%E5%80%BC%E7%9A%84%E7%94%A8%E6%B3%95%E4%B8%8E%E5%8C%BA%E5%88%AB)进行注册，当接收到app进入后台的通知时退出警报控制器。更新后的`viewDidLoad`如下：
 
 ```
 - (void)viewDidLoad
