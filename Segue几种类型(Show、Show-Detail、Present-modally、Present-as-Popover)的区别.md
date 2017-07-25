@@ -1,4 +1,6 @@
-在iOS中，segue的class为UIStoryBoardSegue，用于storyboard中不同视图控制器间转场，即从一个UIViewController scene转场到另一个UIViewController scene。Segue的起点必须是一个view或者定义某些操作的对象，如：UIBarButtonItem、UIControl和UIGestureRecognizer。Segue分为以下几种类型，其中Push、Modal、Popover和Replace已弃用。
+在iOS中，segue的class为UIStoryboardSegue，用于storyboard中不同视图控制器间转场，即从一个视图控制器转场到另一个视图控制器。Segue的起点必须是一个view或者定义某些操作的对象，如：UIBarButtonItem、UIControl和UIGestureRecognizer。
+
+Segue分为以下几种类型，其中Push、Modal、Popover和Replace已弃用。
 
 - Show
 - Show Detail
@@ -54,7 +56,6 @@
 
 ---
 欢迎更多指正：<https://github.com/pro648/tips/wiki>
-
 
 
 
