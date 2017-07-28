@@ -28,7 +28,7 @@
 
 [[数据持久化|iOS数据持久化]]
 
-[[数据存储之归档解档 NSKeyedArchiver/NSKeyedUnarchiver]]
+[[数据存储之归档解档 NSKeyedArchiver NSKeyedUnarchiver]]
 
 [[委托、通知传值的用法与区别]]
 
