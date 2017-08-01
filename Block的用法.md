@@ -459,6 +459,8 @@ handler 8
 
 通过捕获`self`的弱指针，`myBlock`对`ViewController`对象成为弱引用。如果在调用块之前释放`ViewController`对象，`weakSelf`指针会被设为`nil`。
 
+> 与`__weak`相反的是`__strong`，因为`__strong`是默认属性，所以不需要明确指出。
+
 #### 总结
 
 块功能强大，可以让代码更有条理、易于控制，但对于某些任务，使用委托或其它编程方法可能更为高效。从现在开始，我们可以在代码中更多使用块，并在更高级别上利用Objective-C。
