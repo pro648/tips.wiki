@@ -55,8 +55,8 @@ NSObject提供了`copy`和`mutableCopy` 方法，`copy`复制后对象是不可�
 
 上述代码分步说明如下：
 
-- 1. 创建一个`string`字符串，之后通过赋值，调用`copy`、`mutableCopy`方法进行复制操作。
-- 2. 通过使用`%p`，输出指针所指向内容的内存地址。
+1. 创建一个`string`字符串，之后通过赋值，调用`copy`、`mutableCopy`方法进行复制操作。
+2. 通过使用`%p`，输出指针所指向内容的内存地址。
 
 然后在viewDidLoad中调用该方法：
 
@@ -126,7 +126,7 @@ Memory location of
 
 ```
 [immutableObject copy];			// 浅复制
-[immutableObject mutableCopy];	// 深复制
+[immutableObject mutableCopy];	        // 深复制
 [mutableObject copy];			// 深复制
 [mutableObject mutableCopy]	;	// 深复制
 ```
@@ -454,7 +454,7 @@ id person = [[[self class] allocWithZone: zone] init];
 
 深拷贝复制一切内容。集合的深拷贝会复制集合的结构和元素，但如果集合内元素也是集合，则涉及到一层深拷贝、完全深拷贝。
 
-Demo名称：copy&mutableCopy		
+Demo名称：copy&mutableCopy   
 源码地址：<https://github.com/pro648/BasicDemos-iOS>
 
 参考资料：
