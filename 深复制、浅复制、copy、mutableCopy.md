@@ -448,6 +448,51 @@ id person = [[[self class] allocWithZone: zone] init];
 
 通过上图可以看到，`person`和`personCopy`内存地址不同，且`person`和`personCopy`中的`name`和`age`属性的值各不相同。
 
+### 3.修改指针指向
+
+现在看最后一个示例，在`ViewController.m`的实现部分添加以下方法，并在`viewDidLoad`中调用该方法。
+
+```
+// 7.更改指针指向地址
+- (void)pointToAnotherMemoryAddress {
+    // 1.指针a、b同时指向字符串pro
+    NSString *a = @"pro";
+    NSString *b = a;
+    NSLog(@"Memory location of \n a = %p, \n b = %p", a, b);
+    // 断点1位置
+    
+    // 2.指针a指向字符串pro648
+    a = @"pro648";
+    NSLog(@"Memory location of \n a = %p, \n b = %p", a, b);
+    // 断点2位置
+}
+```
+
+上述代码分步说明如下：
+
+1. 指针`a`指向字符串`pro`内存地址，`b = a`表示`b`是`a`的浅复制，指针`b	`也指向字符串`pro`内存地址。`NSLog`语句可以说明这一问题。也可以在注释*断点1位置*所在行设置断点，查看指针指向的内容。
+2. 修改指针`a`指向字符串`pro648`，此时输出`a`、`b`指针所指的向内存地址。并在*断点2位置*所在行设置断点。运行后可以看到控制台输出如下：
+
+![ModifyPointer](images/CopyModifyPointer.png)
+
+可以看到，`a`、`b`指针指向不同内存地址，`a`指向字符串`pro648`，`b`指向字符串`pro`。
+
+这是因为
+
+```
+a = @"pro648";
+```
+
+等同于
+
+```
+a = [[NSString alloc] initWithString:@"pro648"];
+```
+
+`a = @"pro648"`修改了`a`指针指向的内存地址，而`b`指针依然指向之前的内存地址。
+
+> `NSString`与`NSMutableString`的区别主要是：`NSMutableString`对象所指向内存地址中的内容可以被修改，而`NSString`对象所指向内存地址中内容不能被修改，但`NSString`对象不是常量，可以通过为`NSString`对象重新分配一块内存来改变其指向的内容。
+
 ### 总结
 
 浅拷贝尽可能少的复制对象，集合的浅拷贝副本只是集合结构的副本，而不是集合内元素的副本。浅拷贝获得的副本与原始集合共享各个元素。
