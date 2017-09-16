@@ -461,6 +461,26 @@ handler 8
 
 > 与`__weak`相反的是`__strong`，因为`__strong`是默认属性，所以不需要明确指出。
 
+如果在块内多次用到`weakSelf`，第一次调用`weakSelf`时`weakSelf`存在，但后面再次调用`weakSelf`时，`weakSelf`可能已被释放，这时就需要把`weakSelf`转换为强引用类型`vc`，不再需要时需要手动释放`vc`。如下所示：
+
+```
+    ViewController * __weak weakSelf = self;
+    ViewController *vc = weakSelf;
+    if (vc) {
+        [self.propertyAnimator addCompletion:^(UIViewAnimatingPosition finalPosition) {
+            [vc.startStopButton setTitle:@"Start" forState:UIControlStateNormal];
+            vc.startStopButton.enabled = NO;
+            vc.pauseButton.enabled = NO;
+            vc.restartButton.enabled = YES;
+        }];
+    }
+    vc = nil;
+```
+
+> 上述代码来自[UIViewPropertyAnimator的使用](https://github.com/pro648/tips/wiki/UIViewPropertyAnimator%E7%9A%84%E4%BD%BF%E7%94%A8)一文中的[demo](https://github.com/pro648/BasicDemos-iOS/blob/master/PropertyAnimator/PropertyAnimator/ViewController.m#L59-L70)。
+
+在上面代码中，需要先将`weakSelf`转换为强引用的`vc`，判断`vc`是否存在。不能先判断`weakSelf`是否存在，后转换为`vc`，因为可能判断时`weakSelf`存在，转换时已被释放。
+
 #### 总结
 
 块功能强大，可以让代码更有条理、易于控制，但对于某些任务，使用委托或其它编程方法可能更为高效。从现在开始，我们可以在代码中更多使用块，并在更高级别上利用Objective-C。
