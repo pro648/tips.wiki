@@ -24,6 +24,8 @@
 
 [[一篇文章学会使用UIKit Dynamics]]
 
+[[UIViewPropertyAnimator的使用]]
+
 [[宏(#define)与常量(const)的使用]]
 
 [[断言NSAssert的使用]]
