@@ -265,7 +265,7 @@ $ git clone https:/path/to/repository.git
 
 本地仓库由Git维护的三颗「树」组成，第一个是工作目录，即工作中看到的文件；第二个是暂存区（Index，Stage），它是预期的下一次提交；最后是History，保存提交历史。
 
-![BasicUsage](images/GitBasicUsage.svg)
+![BasicUsage](images/GitBasicUsage.png)
 
 <a id="5">
 
@@ -409,7 +409,7 @@ $ git commit -a -m "append GPL"
 
 如下图所示：
 
-![diff](images/GitDiff.svg)
+![diff](images/GitDiff.png)
 
 <a id="6">
 
