@@ -1,9 +1,9 @@
-iOS编程中，定义属性中的特性有atomic、nonatomic、copy、assign、strong、weak等，一般格式如下：
+`iOS`编程中，定义属性中的特性有atomic、nonatomic、copy、assign、strong、weak等，一般格式如下：
 
 ````
 @property (nonatomic, strong) NSString *name; 
 ````
-下面详细解释一下他们的不同。
+下面详细解释一下他们的区别。
 #### atomic
 - 默认属性。
 - 当前进程进行到一半，其他线程来访问当前线程，可以保证先执行完毕当前线程。
@@ -27,7 +27,7 @@ iOS编程中，定义属性中的特性有atomic、nonatomic、copy、assign、s
 #### assign
 - 与copy相反，只是reference，不是owner。只返回指针。
 - 用于float、int、BOOL等类型。
-- 释放后再发送消息会crash。
+- 释放后再发送消息会导致程序崩溃。
 
 #### strong
 
@@ -52,7 +52,7 @@ iOS编程中，定义属性中的特性有atomic、nonatomic、copy、assign、s
 >strong类型就像是拴狗的绳子，只要有一条绳子栓住狗，它就不能跑走，如果有五条绳子拴着同一条狗（五个strong类型指向同一个对象），只有当五条绳子都释放狗才可以跑走。
 >
 >weak类型就像是小孩子看着小狗说：看这里有小狗。只要还有绳子拴着小狗，小孩子们就可以继续指着小狗说：看这里有小狗。当绳子释放了的时候，不管有多少小孩子依旧在指着小狗说：看这里的小狗。小狗都会跑掉。
-> 
+>
 >当最后一个strong指针不再指向这个对象，这个对象就会被释放，此时，所有指向这个对象的weak指针都将被清空。
 
 #### readonly
@@ -65,6 +65,3 @@ iOS编程中，定义属性中的特性有atomic、nonatomic、copy、assign、s
 - 如果希望一个属性只允许自己读写，而对所有外部文件都是只读的，可以在接口部分声明该属性为readonly类型，最后在私有接口部分重写该属性为readwrite类型。
 
 
----
-
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
