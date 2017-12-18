@@ -32,7 +32,7 @@
 
 [[断言NSAssert的使用]]
 
-[[数据持久化|iOS数据持久化]]
+[[使用偏好设置、属性列表、归档解档保存数据、恢复数据]]
 
 [[数据存储之归档解档 NSKeyedArchiver NSKeyedUnarchiver]]
 
