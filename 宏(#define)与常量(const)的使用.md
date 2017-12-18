@@ -21,7 +21,7 @@ NSString * const var
 ```
 `const NSString *var`和`NSString const *var`没有区别。因为`NSString`本身就是不可变的，此处的`const`没有任何用途。`const`右侧的为定义的常量，无法修改。
 
-a. 下面的`var`不能做任何修改
+1. 下面的`var`不能做任何修改。
 
 ```
 static NSString * const var;       // a
@@ -29,8 +29,7 @@ static NSString const * const var; // 与a相同，第一个const没有任何用
 static const NSString * const var; // 与a相同，第一个const没有任何用途
 ```
 
-
-b. 下面的`var`对象的值不能修改，但可以修改指针指向。
+2. 下面的`var`对象的值不能修改，但可以修改指针指向。
 
 ```
 static NSString * var;              // b
@@ -38,49 +37,43 @@ static NSString const * var;        // 与b相同，const没有任何用途
 static const NSString * var;        // 与b相同，const没有任何用途
 ```
 
-c. 下面的`var`对象的值可以改变，指针指向不能改变。
+3. 下面的`var`对象的值可以改变，指针指向不能改变。
 
 ```
 static NSMutableString * const var; // c
 ```
 
-
-d. 下面的`var`对象的值和指针都可以改变。
-
-```
-static NSMutableString * var; // d
-```
-
-下面的代码代表的是`var`字符串指针被改变了，不是字符串`@"a"`的值改变了。
+4. 下面的`pro648`对象的值和指针都可以改变。
 
 ```
-var = @"a";
-var = @"b";
+static NSMutableString * pro648; // d
 ```
 
-事实上没有办法可以改变`NSString`对象的值。对于`NSMutableString`，可以使用`appendString:`方法改变。如果你使用的是
+下面代码代表的是`pro648`指针指向地址被改变了，即开始时指向`@"a"`，后来指向`@"b"`，而不是字符串`@"a"`改变了。
 
 ```
-NSString const *var
+pro648 = @"a";
+pro648 = @"b";
 ```
 
-最后`var`会指向`@"b"`。如果你使用的是
+> 事实上不能修改`NSString`对象的内容，`NSMutableString`对象可以使用`appendString:`方法修改。
+
+如果声明`pro648`变量方法是：
 
 ```
-NSString * const var
+NSString const *pro648
 ```
 
-编译器会发出`Can not assign to variable 'var' with const-qualified type 'NSString * const-strong'`的警告。
+最后`pro648`会指向`@"b"`。如果声明`pro648`变量方法是：
 
----
+```
+NSString * const pro648
+```
+
+当尝试为`pro648`再次赋值时，即修改其指针指向时，编译器会发出*Can not assign to variable 'var' with const-qualified type 'NSString * const-strong'*的警告。
+
 参考资料：
 
 1. [What is a better practice when defining a const NSString object in objective-c](https://stackoverflow.com/questions/30000641/what-is-a-better-practice-when-defining-a-const-nsstring-object-in-objective-c)
 
 2. [#define vs const in Objective-C](https://stackoverflow.com/questions/11153156/define-vs-const-in-objective-c)
-
----
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
-
-
-
