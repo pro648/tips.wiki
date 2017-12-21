@@ -1,14 +1,16 @@
 在编程中，最常见的就是程序的流程取决于你所使用的各种变量和属性的值，根据变量和属性的值确定后面运行的代码，有时会检查对象是否已加入数组，或是否已被移除，因此，获取类中属性的变化是编程中重要部分。
 
-我们有多种方式获取对象的改变。例如，使用[委托、通知](https://github.com/pro648/tips/wiki/%E5%A7%94%E6%89%98%E3%80%81%E9%80%9A%E7%9F%A5%E4%BC%A0%E5%80%BC%E7%9A%84%E7%94%A8%E6%B3%95%E4%B8%8E%E5%8C%BA%E5%88%AB)获取值的改变。如果需要观察多个属性的变化，使用委托或通知会产生大量代码，一个更好用来观察属性变化的方法是使用键值观察（Key Value Observing，简称KVO），Apple在自己的软件中大量使用KVO。使用KVO跟踪单个属性或集合（如数组）的变化非常高效，键值观察建立在键值编码（Key Value Coding，简称KVC）基础上，也就是任何你想使用KVO观察的属性必须符合键值编码。KVO只需要在观察者方法中添加代码，不需要修改被观察文件内代码，这一点和委托、通知不同。
+我们有多种方式获取对象的改变，如[委托、通知](https://github.com/pro648/tips/wiki/%E5%A7%94%E6%89%98%E3%80%81%E9%80%9A%E7%9F%A5%E4%BC%A0%E5%80%BC%E7%9A%84%E7%94%A8%E6%B3%95%E4%B8%8E%E5%8C%BA%E5%88%AB)等。如果需要观察多个属性的变化，为避免产生大量的代码，最好是使用键值观察（Key Value Observing，简称KVO），这也是Apple在自己的软件中大量使用的一种。
+
+使用键值观察跟踪单个属性或集合（如数组）的变化非常高效，它只需要在观察者方法中添加代码，不需要修改被观察文件内的代码，这一点和委托、通知不同。但需要注意的是，键值观察（KVO）是建立在键值编码（Key Value Coding，简称KVC）的基础上，也就是说任何你想使用KVO观察的属性必须符合键值编码。
 
 KVC和KVO提供了一个强大高效的方式来编写代码，学习KVO前必须先掌握KVC，所以下面我们结合demo来学习KVC。在这个demo中所有结果将直接在控制台输出，没有创建用户界面。
 
-#### 创建应用
+## 1. 创建应用
 
-启动Xcode，创建一个新的工程。选择**iOS**一栏下的**Application**中的**Single View Application**模板，点击*Next*。在**Product Name**中填写**KVC&KVODemo**，点击*Next*，选择文件位置，点击*Create*创建工程。
+启动Xcode，点击File > New > Project…，选择iOS > Application > Single View Application模板，点击*Next*；在*Product Name*一栏填写`KVC&KVODemo`，点击*Next*；选择文件位置，点击*Create*创建工程。
 
-#### 键值编码
+## 2. 键值编码
 
 假设我们有一个`NSString`类型的`firstName`的属性，我们想把`Donald`赋值给属性，我们可以使用下面两种方式之一。
 
@@ -38,9 +40,9 @@ NSLog(@"%@",[self valueForKey:@"firstName"]);
 
 键值编码机制是由一个`NSKeyValueCoding`非正式协议定义的，`NSObject`实现了这个协议，所以我们继承`NSObject`才能让我们的类获得KVC能力。理论上，如果你的类遵守`NSKeyValueCoding`协议，也可以自己实现KVC的细节，这样做完全行得通，但这样太不值得了，也太占用时间了。
 
-打开Xcode，点击**File** > **New** > **File...**或使用快捷键(⌘+N)创建一个类。在弹出窗口中，选择**iOS**一栏下**Source**中的**Cocoa Touch Class**模板，点击*Next*，类名称为`Children`，父类为`NSObject`，点击*Next*进入下一步，选择文件位置，点击*Create*创建文件。
+打开Xcode，点击File  >  New  >  File…，或使用快捷键(⌘+N)创建一个类。在弹出窗口中，选择iOS > Source > Cocoa Touch Class模板，点击*Next*；类名称为`Children`，父类为`NSObject`，点击*Next*；选择文件位置，点击*Create*创建文件。
 
-进入`Children.h`，添加两个属性，一个是`firstName`，一个是`age`，我们将使用这两个属性展示KVC的主要特性。更新后代码如下：
+进入`Children.h`文件，添加两个属性，一个是`firstName`，一个是`age`，我们将使用这两个属性展示KVC的主要特性。更新后代码如下：
 
 ```
 @interface Children : NSObject
@@ -51,7 +53,7 @@ NSLog(@"%@",[self valueForKey:@"firstName"]);
 @end
 ```
 
-进入`Children.m`初始化上面两个属性。
+进入`Children.m`文件初始化上面两个属性。
 
 ```
 @implementation Children
@@ -61,8 +63,8 @@ NSLog(@"%@",[self valueForKey:@"firstName"]);
     self = [super init];
     if (self)
     {
-        self.firstName = @"";
-        self.age = 0;
+        _firstName = @"";
+        _age = 0;
     }
     
     return self;
@@ -71,7 +73,7 @@ NSLog(@"%@",[self valueForKey:@"firstName"]);
 @end
 ```
 
-进入`ViewController.m`，导入`Children.h`，声明两个`Children`类型的属性。代码如下：
+进入`ViewController.m`文件，导入`Children.h`，声明两个`Children`类型的属性。代码如下：
 
 ```
 #import "ViewController.h"
@@ -106,13 +108,13 @@ NSLog(@"%@",[self valueForKey:@"firstName"]);
 }
 ```
 
-在1中使用`setValue: forKey: `为属性设值。需要注意的是`age`是数字，因此不能直接作为参数，需要转换为`NSNumber`类型，另外键（Key）的字符串必须和属性中的名称一致，否则运行时app会崩溃，弹出`Terminating app due to uncaught exception 'NSUnknownKeyException',`提示。在2中，使用`valueForKey: `取值，输出到控制台。
+在1中使用`setValue: forKey: `为属性设值。需要注意的是`age`是数字，因此不能直接作为参数，需要转换为`NSNumber`类型，另外键（Key）的字符串必须和属性中的名称一致，否则运行时app会崩溃，弹出*Terminating app due to uncaught exception 'NSUnknownKeyException',*提示。在2中，使用`valueForKey: `取值，输出到控制台。
 
 ```
 Jr,39
 ```
 
-目前为止，我们已经学习了如何编写符合KVC的代码，如何使用KVC设值和取值，以及`Key`写错会如何。现在开始学习一下如何使用`KeyPath`。首先进入`Children.h`添加一个`Children`类型的属性。
+目前为止，我们已经学习了如何编写符合KVC的代码，如何使用KVC设值和取值，以及`Key`写错会如何。现在开始学习一下如何使用`KeyPath`。首先进入`Children.h`文件，添加一个`Children`类型的属性。
 
 ```
 @interface Children : NSObject
@@ -157,20 +159,20 @@ Eric,33
 ```
 
 > `valueForKey:`和`valueForKeyPath:`是在`NSKeyValueCoding`非正式协议中定义的方法，两者默认由根类`NSObject`实现，是KVC框架的一部分。
-> 
+>
 > `objectForKey:`是由`NSDictionary`提供提取对应键的值的方法。
-> 
+>
 > 虽然在词典中使用`valueForKey:`也可以提取到值，但当`key`字符串以`@`开头时会遇到问题。所以在词典中使用`objectForKey:`，在KVC中使用`valueForKey:`和`valueForKeyPath:`。
 
-#### 键值观察
+## 3. 键值观察
 
 我们已经掌握了KVC，现在开始学习KVO。以下是实现KVO的步骤：
 
-- 使用`addObserver: forKeyPath: options: context: `方法注册为观察者，用于观察其他类的属性。
-- 观察者必须实现`observerValueForKeyPath: ofObject: change: context: `方法以接收属性变化通知。
-- 使用`removeObserver: forKeyPath: context: `方法移除观察者。
+1. 使用`addObserver: forKeyPath: options: context: `方法注册为观察者，用于观察其他类的属性。
+2. 观察者必须实现`observerValueForKeyPath: ofObject: change: context: `方法以接收属性变化通知。
+3. 使用`removeObserver: forKeyPath: context: `方法移除观察者。
 
-##### 1.观察单个属性
+### 3.1 观察单个属性
 
 进入`ViewController.m`，在实现部分添加`viewWillAppear:`方法，在`viewWillAppear:`方法内添加`firstName`和`age`属性为观察对象。
 
@@ -324,7 +326,7 @@ static void *child2Context = &child2Context;
 }
 ```
 
-##### 2.注册相互影响的键
+### 3.2 注册相互影响的键
 
 在许多情况下，一个属性的值取决另一个对象中的一个或多个其他属性的值。如果一个属性的值改变，那么派生属性的值也应该改变。例如：姓名由姓和名两个属性组成，当其中任何一个属性变化时,姓名属性都要得到改变的通知。
 
@@ -349,7 +351,7 @@ static void *child2Context = &child2Context;
     if (self)
     {
         ...
-        self.lastName = @"";
+        _lastName = @"";
     }
     
     return self;
@@ -370,7 +372,7 @@ static void *child2Context = &child2Context;
 }
 ```
 
-进入`ViewController.m`，在`viewWillAppear:`中添加观察者，观察`fullname`属性，之后修改`lastName`和`fullname`属性。
+进入`ViewController.m`文件，在`viewWillAppear:`方法中添加观察者，观察`fullname`属性，之后修改`lastName`和`firstName`属性。
 
 ```
 - (void)viewWillAppear:(BOOL)animated
@@ -428,7 +430,7 @@ The name of the FIRST child was changed.
 ```
 
 
-##### 3.观察数组
+### 3.3 观察数组
 
 `NSArray`是KVC和KVO中的一种特殊情况，想要观察到数组的变化需要做一些额外的工作。事实上，有很多关于数组的细节，但在这里，我们只讲解一些基础的、重要的内容。因为数组不符合KVC，因此观察数组不像观察上面示例中的属性那么简单。我们要实现一些关于数组的方法以便使数组符合KVC，进而可以使用KVO观察数组的变化。
 
@@ -443,9 +445,9 @@ The name of the FIRST child was changed.
 
 让数组符合KVC有好的一方面，也有不利的一方面。好处是Xcode会对数组名建议补全；坏的一方面是类中每一个想使用KVC观察的数组都要实现这些方法，会产生大量代码。为了避免产生大量重复代码，我们可以创建一个新的类，类内只包含一个可变数组，在这个数组内实现这些方法让这个数组符合KVC，这样在其他类中使用这个类的实例对象。这样的好处是：让数组符合KVC，必须实现的方法只需要实现一次，这个类可以重复使用。你可以理解为这是一个高级版本的数组。
 
-现在添加一个新类，点击**File** > **New** > **File...**，选取**Cocoa Touch Class**模板，类名称为`KVCMutableArray`，父类为`NSObject`，创建文件。
+现在添加一个新类，点击File > New > File…，选取iOS > Source > Cocoa Touch Class模板，点击*Next*；类名称为`KVCMutableArray`，父类为`NSObject`，点击*Next*；选择文件位置，点击*Create*创建文件。
 
-进入`KVCMutableArray.h`，声明一个可变数组及一些方法以便数组符合KVC。
+进入`KVCMutableArray.h`文件，声明一个可变数组及一些方法以便数组符合KVC。
 
 ```
 @interface KVCMutableArray : NSObject
@@ -471,7 +473,7 @@ The name of the FIRST child was changed.
     self = [super init];
     if (self)
     {
-        self.array = [NSMutableArray new];
+        _array = [NSMutableArray new];
     }
     
     return self;
@@ -505,7 +507,9 @@ The name of the FIRST child was changed.
 @end
 ```
 
-到目前我们已经创建了一个符合KVC的数组。现在我们要在`Children.h`中添加一个可变数组，数组内包括姓名，用KVO观察数组内容的变化。在这里我们应该使用`KVCMutableArray`类型的属性，而不是系统提供的默认数组，进入`Children.h`，导入`KVCMutableArray.h`文件，添加新的属性。
+到目前我们已经创建了一个符合KVC的数组。
+
+现在我们要在`Children.h`中添加一个可变数组，数组内包括姓名，用KVO观察数组内容的变化。在这里我们应该使用`KVCMutableArray`类型的属性，而不是系统提供的默认数组，进入`Children.h`，导入`KVCMutableArray.h`文件，添加新的属性。
 
 ```
 #import <Foundation/Foundation.h>
@@ -528,14 +532,14 @@ The name of the FIRST child was changed.
     if (self)
     {
         ...
-        self.cousins = [KVCMutableArray new];
+        _cousins = [KVCMutableArray new];
     }
     
     return self;
 }
 ```
 
-进入`ViewController.m`，在`viewWillAppear:`方法底部添加如下代码：
+进入`ViewController.m`文件，在`viewWillAppear:`方法底部添加如下代码：
 
 ```
 - (void)viewWillAppear:(BOOL)animated
@@ -566,7 +570,9 @@ The name of the FIRST child was changed.
 }
 ```
 
-这里除了使用`keyPath`进行判断还可以额外进行类判断，当父类也在观察属性时会有帮助。最后,如果没有合适的`context`或`keyPath`，把它交给父类来处理，可能是父类也在观察同一个属性。运行app，输出结果证明观察数组成功。
+这里除了使用`keyPath`进行判断还可以额外进行类判断，当父类也在观察属性时会有帮助。最后,如果没有合适的`context`或`keyPath`，把它交给父类来处理，可能是父类也在观察同一个属性。
+
+运行app，输出结果证明观察数组成功。
 
 ```
 cousins.array {
@@ -597,13 +603,13 @@ cousins.array {
 }
 ```
 
-##### 4.手动发送通知
+### 3.4 手动发送通知
 
 默认情况下，KVO观察到属性变化系统会自动发送通知，但在某些情况下，你可能需要控制何时发送通知。例如：在某些情况下不需要发送通知，或将多个改变合并为一个通知发送。手动发送通知提供了执行此操作的方法。
 
 手动和自动通知并不互斥，已经存在自动通知的类内也可以添加手动通知。你可以通过重写由`NSObject`实现的`automaticallyNotifiesObserversForKey: `类方法来控制特定属性的通知发送，这个方法的参数`key`就是想要手动控制通知的属性，这个方法返回值类型是`BOOL`类型，想要手动控制通知的属性在重写这个类方法时返回`NO`，其他属性由超类来处理。
 
-假设我们现在不想接收`firstName`属性的变化，进入`Children.m`，在实现部分添加下面类方法。
+假设我们现在不想接收`firstName`属性的变化，进入`Children.m`文件，在实现部分添加下面类方法。
 
 ```
 + (BOOL)automaticallyNotifiesObserversForKey:(NSString *)key
@@ -619,11 +625,17 @@ cousins.array {
 }
 ```
 
-上面的方法非常简单，暂停`firstName`属性的自动通知；在`else`部分，使用超类调用相同方法，以便让iOS处理所有未在上面显式添加的属性。现在运行你会发现所有`firstName`属性的变化都没有输出。现在只是能够停止特定键对应属性变化的通知，还不能称为手动发送通知。
+上面的方法非常简单，暂停`firstName`属性的自动通知；在`else`部分，使用超类调用相同方法，以便让iOS处理所有未在上面显式添加的属性。
 
-想要手动发送通知，需要添加`willChangeValueForKey: `和`didChangeValueForKey: `方法。使用时要先调用`willChangeValueForKey: `方法，之后改变属性的值，最后调用`didChangeValueForKey: `方法。
+现在运行app，你会发现所有`firstName`属性的变化都没有输出。现在只是能够停止特定键对应属性变化的通知，还不能称为手动发送通知。
 
-进入`ViewController.m`，在`viewWillAppear: `方法中找到`[self.child1 setValue:@"Tiffany" forKey:@"firstName"];`这一行代码，并用下面三行代码替换。
+想要手动发送通知，需要添加`willChangeValueForKey: `和`didChangeValueForKey: `方法。步骤如下：
+
+1. 调用`willChangeValueForKey: `方法。
+2. 修改所观察属性的值。
+3. 调用`didChangeValueForKey: `方法。
+
+进入`ViewController.m`文件，在`viewWillAppear: `方法中找到`[self.child1 setValue:@"Tiffany" forKey:@"firstName"];`这一行代码，并用下面三行代码替换。
 
 ```
 - (void)viewWillAppear:(BOOL)animated
@@ -635,6 +647,7 @@ cousins.array {
     [self.child1 didChangeValueForKey:@"firstName"];
     ...
 }
+
 ```
 
 现在运行app，`firstName`属性的改变会在控制台输出，也就是我们已经成功手动发送通知。
@@ -651,7 +664,7 @@ The name of the FIRST child was changed.
 事实上，通知是在调用`didChangeValueForKey: `方法后发送的。如果不想在改变属性值后立即发送通知，可以在改变属性后任何想要发送通知的位置调用`didChangeValueForKey: `方法。例如这个demo中，你可以把`[self.child1 didChangeValueForKey:@"firstName"];`放在程序行代码的最底部，控制台内容输出顺序将会发生变化，这里不再详细说明。
 
 > 如果单个操作导致多个键改变，则必须嵌套更改通知。如下：
-> 
+>
 > ``` 
 >   [self.child1 willChangeValueForKey:@"firstName"];
 >   [self.child1 willChangeValueForKey:@"property"];
@@ -661,7 +674,7 @@ The name of the FIRST child was changed.
 >   [self.child1 didChangeValueForKey:@"firstName"];
 >   [self.child1 didChangeValueForKey:@"property"];
 > ```
-> 
+>
 > 可以把多个手动通知嵌套在一起，每个手动通知只能观察到键最新一次的改变。如上面代码，只有2可以观察到改变，1的改变不能观察到。
 
 最后一定要记得移除观察者。如果视图控制器释放前没有移除观察者，释放时app会崩溃。一般添加观察者在`viewDidLoad`方法、`viewWillAppear:`中，移除观察者可以在`observerValueForKeyPath: ofObject: change: context: `处理完通知后，或`viewWillDisappear:`方法中，也可以在`dealloc`方法中。在这个demo中，我们在`viewWillAppear:`移除观察者。
@@ -682,13 +695,11 @@ The name of the FIRST child was changed.
 
 每一个`addObserver: forKeyPath: options: context: `必须对应一个`removeObserver: forKeyPath: context: `，KVO没有办法判断当前控制器是否被注册为观察者，并且移除不存在的观察者，app也会崩溃。
 
-#### 总结
+## 总结
 
-键值观察提供了一种允许对象在其他类特定属性变化时获得通知的机制。对于应用程序中模型层和控制器层通信特别有用。控制器对象通常用来观察模型对象的属性，并且视图对象也可以通过控制器对象观察模型对象的属性。此外，模型对象可以观察其他模型对象，也可以观察自身。
+键值观察提供了一种允许对象在其他类属性变化时获得通知的机制。对于应用程序中模型层和控制器层通信特别有用。控制器对象通常用来观察模型对象的属性，并且视图对象也可以通过控制器对象观察模型对象的属性。此外，模型对象可以观察其他模型对象，也可以观察自身。
 
 键值观察和键值编码都是一种帮助建立更强大、更灵活、更高效的应用，可能刚接触时觉得很奇特，最后你会感觉这些很容易掌握。
-
----
 
 文件名称：KVC&KVODemo    
 源码地址：<https://github.com/pro648/BasicDemos-iOS>
@@ -698,7 +709,3 @@ The name of the FIRST child was changed.
 1. [Key-Value Observing Programming Guide](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/KeyValueObserving/KeyValueObserving.html#//apple_ref/doc/uid/10000177-BCICJDHA)
 2. [Understanding Key-Value Observing and Coding](http://www.appcoda.com/understanding-key-value-observing-coding/)
 3. [KVO Considered Harmful](http://khanlou.com/2013/12/kvo-considered-harmful/)
-
----
-
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
