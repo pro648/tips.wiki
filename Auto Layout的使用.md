@@ -3,15 +3,15 @@
 
 自动布局(Auto Layout)能够根据对视图的约束(Constraint)，动态地计算视图层次结构中所有视图的大小和位置。
 
-基于约束的*Auto Layout*使我们能够搭建动态响应内部、外部变化的用户界面。外部变化包括用户改变窗口大小（OS X）、旋转设备（iOS）、在iPad上进入或离开分割视图（iOS）、不同屏幕尺寸，内部变化包括app显示内容长度变化、字体大小变化、对国际化的支持等。
+基于约束的Auto Layout使我们能够搭建动态响应内部、外部变化的用户界面。外部变化包括用户改变窗口大小（OS X）、旋转设备（iOS）、在iPad上进入或离开分割视图（iOS）、不同屏幕尺寸，内部变化包括app显示内容长度变化、字体大小变化、对国际化的支持等。
 
 大部分的外部变化会在运行时发生，这就要求app要动态的调整视图布局。尽管屏幕尺寸不会改变，但创建一个自动布局的界面就可以适用于iPhone SE、iPhone 7 Plus、甚至iPad不同尺寸屏幕的设备。
 
 当用户界面中视图或控件大小变化时会导致内部变化。如对国际化的支持，把用户界面上的文字改变为其他语言时，新的语言可能占用不同大小空间；不同的语言有不同布局方向，如英语、中文都是自左向右，而阿拉伯语自右向左，这时中、英文界面右下角的按钮在阿拉伯语中应在左下角。如app支持调整字体大小，调整后用户界面中任何文本的高度和宽度都会发生变化，此时需要调整布局。
 
-#### Auto Layout与Frame-Based Layout比较
+## 1. Auto Layout与Frame-Based Layout比较
 
-布局用户界面方式有三种，第一种是代码方式，第二种是使用*Autoresizing masks*，第三种是使用*Auto Layout*。
+布局用户界面方式有三种，第一种是代码方式，第二种是使用Autoresizing masks，第三种是使用Auto Layout。
 
 通过代码方式来布局用户界面时需要设定视图在其父视图坐标系中的位置和大小。
 
@@ -19,19 +19,19 @@
 
 为布局界面，你必须计算视图层级中每一个视图的位置和大小。如果其中一个发生了改变，你就需要再次计算所有受影响的视图。在许多方面，以代码方式构建的界面会更灵活、更强大。当界面有变化时，你可以操作其它视图的变化。也正因为你需要控制其它视图的变化，构建一个简单的界面可能需要大量工作，构建一个自适应的界面就变的更加困难。
 
-第二种方式是使用*Autoresizing masks*来构建界面，*Autoresizing masks*指定视图如何随父视图的变化而改变，这简化了适应外部变化布局的复杂度。*Autoresizing masks*用于较小数量的可能布局，对于复杂的用户界面，需要结合使用代码布局。另外，*Autoresizing masks*只适用于外部变化，不响应内部变化。
+第二种方式是使用Autoresizing masks来构建界面，Autoresizing masks指定视图如何随父视图的变化而改变，这简化了适应外部变化布局的复杂度。Autoresizing masks用于较小数量的可能布局，对于复杂的用户界面，需要结合使用代码布局。另外，Autoresizing masks只适用于外部变化，不响应内部变化。
 
-*Auto Layout*使用一系列约束来构建界面，这些约束代表两个视图间的关系，最后*Auto Layout*根据这些约束计算出视图的位置和大小。*Auto Layout*动态的响应内部、外部变化。
+第三种方式为使用Auto Layout添加一系列约束来构建界面，这些约束代表两个视图间的关系，最后Auto Layout根据这些约束计算出视图的位置和大小。Auto Layout动态的响应内部、外部变化。
 
 ![AutoLayout](images/AutoLayoutConstraints.png)
 
-视图层次结构布局被定义为一系列线性方程。每个约束表示一个方程，目标是声明一系列方程，最后只有一个可能的解决方案。下图是一个示例方程。
+视图层次结构布局被定义为一系列线性方程。每个约束表示一个方程。目标是声明一系列方程，最后只有一个可能的布局方案。下图是一个示例方程。
 
 ![Equation](images/AutoLayoutEquation.png)
 
 这个约束表示*Red*视图的*Leading*必须在*Blue*视图*Trailing*后`8`points，该方程由以下几部分组成：
 
-- **Item 1**：方程式中的第一项，这里指*Red*视图。第一项必须是视图或布局参考线（*Layout Guide*）。
+- **Item 1**：方程式中的第一项，这里指*Red*视图。第一项必须是视图或布局参考线（Layout Guide）。
 - **Attribute 1**：在**Item 1**添加约束的位置。在这里是*Red*视图的*Leading*。
 - **Relationship**：左右两侧的关系，可以是*equal*、*greater than or equal*和*less than or equal*之一。在这里左右两侧相等。
 - **Multiplier**：第二项的值乘以该浮点值。在这里，乘数是`1.0`。
@@ -39,9 +39,9 @@
 - **Attribute 2**：在**Item 2**添加约束的位置。在这里是*Blue*视图的*Trailing*。如果**Item 2**为空，这里也要为空。
 - **Constant**：浮点类型的常量。在这里是`8.0`，该值被添加到**Attribute 2**。
 
-通过创建这样的方程可以创建多种约束，可以定义两个视图间的距离，对齐视图、定义两个视图大小关系、定义视图*宽高比(Aspect Ratio)*。
+通过创建这样的方程可以创建多种约束，可以定义两个视图间的距离，对齐视图、定义两个视图大小关系、定义视图宽高比(Aspect Ratio)。
 
-需要说明的是上面方程式中的`=`是相等，不是赋值。当*Auto Layout*布局界面时，会计算**Attribute 1**和**Attribute 2**的值直到等式成立，而不会直接把右侧的值赋值给左侧。因此我们可以互换等式左右两侧的值，但遵守下面规则的约束更易于维护。不符合下面规则的约束可以通过互换等式两侧解决。
+需要说明的是上面方程式中的`=`是相等，不是赋值。当Auto Layout布局界面时，会计算**Attribute 1**和**Attribute 2**的值直到等式成立，而不会直接把右侧的值赋值给左侧。因此我们可以互换等式左右两侧的值，但遵守下面规则的约束更易于维护。不符合下面规则的约束可以通过互换等式两侧解决。
 
 - **Multiplier**优先使用整数而非分数。
 - 常量优先使用正数而非负数。
@@ -49,19 +49,19 @@
 
 约束既可以用来描述界面中两个视图间的关系，也可以定义一个视图中不同属性间的关系。例如设置视图高度和宽度的高宽比。
 
-在自动布局中，可供约束的属性有左右上下四边（leading,trailing,left和bottom)、宽、高、水平居中和垂直居中等。
+在自动布局中，可供约束的属性有左右上下四边（leading,trailing,top和bottom)、宽、高、水平居中和垂直居中等。
 
 ![Attribute](images/AutoLayoutAttribute.png)
 
 
 
-#### 创建demo
+## 2. 创建demo
 
-这里创建一个*Single View Application*模板的应用，*Product Name*为*AutoLayout*，*Language*为*Objective-c*，*Devices*为*Universal*，选择文件位置，创建工程。
+这里创建一个*Single View Application*模板的应用，*Product Name*为`AutoLayout`，*Language*为*Objective-C*，*Devices*为*Universal*，选择文件位置，创建工程。
 
-下面通过几个示例来体验*Auto Layout*。
+下面通过几个示例来体验Auto Layout。
 
-#### 示例1
+## 3. 示例1
 
 打开*Main.storyboard*，添加5个`UILabel`。如下图所示，一个在中心，其余每个角各一个。拖放`UILabel`时会出现蓝色虚线，放在这些蓝色虚线位置。
 
@@ -105,7 +105,7 @@
 
 ![PreviewFinal](images/AutoLayoutD1PreviewFinal.png)
 
-#### 示例2
+## 4. 示例2
 
 继续在刚才的demo中进行操作，打开*Main.storyboard*，从对象库拖拽出一个*View Controller*，在上面添加两个`UIView`，左右各一个，左侧颜色为*Blue*，右侧颜色为*Orange*。
 
@@ -140,7 +140,7 @@ Orange View.Width = 2.0 x Blue View.Width
 ![Margin](images/AutoLayoutMargin.png)
 ![Edge](images/AutoLayoutEdge.png)
 
-#### 示例3
+## 5. 示例3
 
 继续对示例2中的视图进行操作，这次限定*Blue*视图宽度大于或等于`150`。只有当屏幕足够宽时*Orange*视图宽度为*Blue*视图宽度二倍才实现，也就是可选实现。
 
@@ -156,7 +156,7 @@ Orange View.Width = 2.0 x Blue View.Width
 
 上图中的*Priority*为约束优先级。所有约束默认必须实现(Required)，也可以创建可选实现(Optional)的约束。
 
-所有约束有一个优先级属性，它的值在`1`和`1000`间。优先级为`1000`的约束必须实现，其它优先级的约束为可选实现。当自动布局计算布局方式时，会优先满足高优先级的约束。如果不能满足低优先级的约束，该约束会被跳过，但被跳过的约束不是完全无效，*Auto Layout*计算布局方案时会选择最接近被跳过约束的方案。
+所有约束有一个优先级属性，它的值在`1`和`1000`间。优先级为`1000`的约束必须实现，其它优先级的约束为可选实现。当自动布局计算布局方式时，会优先满足高优先级的约束。如果不能满足低优先级的约束，该约束会被跳过，但被跳过的约束不是完全无效，Auto Layout计算布局方案时会选择最接近被跳过约束的方案。
 
 虽然优先级的值是`1`到`1000`，但系统把优先级划分成了低(250)、中(500)、高(750)和必需(1000)四类，你只需要把约束优先级设定为高于或低于这些值一到两个点即可。
 
@@ -166,13 +166,13 @@ Orange View.Width = 2.0 x Blue View.Width
 
 可以看到，在iPhone的*竖屏(Portrait)*中两个视图宽度几乎一样宽，在*横屏(Landscape)*中，*Orange*视图宽度是*Blue*视图宽度二倍。即优先满足了*Blue*视图宽度大于等于`150`这一约束。
 
-#### 示例4
+## 6. 示例4
 
-目前为止，所有示例均用约束指定视图的位置和大小，但有些视图的大小根据内容变化，这称为*固有内容大小(Intrinsic Content Size)*。例如，`UIButton`的*intrinsic content size*是标题大小外加很小*margin*。
+目前为止，所有示例均用约束指定视图的位置和大小，但有些视图的大小根据内容变化，这称为固有内容大小(Intrinsic Content Size)。例如，`UIButton`的*intrinsic content size*是标题大小外加很小margin。
 
 不是所有的视图都有*intrinsic content size*。如：`UIView`和`NSView`不具有固有内容大小，`UILabel`、`UIButton`、`UISwitch`和`UITextField`高和宽都具有固有内容大小，`UIImageView`没有添加图片时不具有*intrinsic content size*，添加图片后固有内容大小与图片大小一致。
 
-*Auto Layout*在每个维度使用一对约束来表示视图的*intrinsic content size*。*内容拥抱(Content hugging)*将视图向内拉，使其紧贴内容。*内容压缩阻力(Content Compression Resistance)*将视图向外推，使其内容能够完整显示、不被压缩。
+Auto Layout在每个维度使用一对约束来表示视图的*intrinsic content size*。内容拥抱(Content hugging)将视图向内拉，使其紧贴内容。内容压缩阻力(Content Compression Resistance)将视图向外推，使其内容能够完整显示、不被压缩。
 
 ![IntrinsicContentSize](images/AutoLayoutIntrinsicContentSize.png)
 
@@ -200,8 +200,6 @@ Orange View.Width = 2.0 x Blue View.Width
 
 一般在处理`示例4`中的约束时应该使用*Stack View*。*Stack View*提供了一种轻松的方式利用自动布局的功能，而不会引入复杂的约束，在下一篇文章我们将详细介绍[*Stack View*的使用](https://github.com/pro648/tips/wiki/Auto-Layout%E4%B8%ADStack-View%E7%9A%84%E4%BD%BF%E7%94%A8)。
 
----
-
 Demo名称：AutoLayout  
 源码地址：<https://github.com/pro648/BasicDemos-iOS>
 
@@ -210,4 +208,3 @@ Demo名称：AutoLayout
 1. [Auto Layout Guide](https://developer.apple.com/library/content/documentation/UserExperience/Conceptual/AutolayoutPG/index.html#//apple_ref/doc/uid/TP40010853-CH7-SW1)
 2. [What is “Constrain to margin” in Storyboard in Xcode 6](https://stackoverflow.com/questions/25807545/what-is-constrain-to-margin-in-storyboard-in-xcode-6)
 
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
