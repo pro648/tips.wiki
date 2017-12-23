@@ -1,7 +1,7 @@
 > 这是关于自动布局的第二篇文章。    
 > [<< Auto Layout的使用](https://github.com/pro648/tips/wiki/Auto%20Layout%E7%9A%84%E4%BD%BF%E7%94%A8)
 
-[上一篇](https://github.com/pro648/tips/wiki/Auto%20Layout%E7%9A%84%E4%BD%BF%E7%94%A8)文章介绍了如何使用*Auto Layout*，这一篇文章主要介绍*堆栈视图(Stack View)*。*Stack View*提供了一种轻松的方式来使用*Auto Layout*，不需要引入复杂的约束。单个堆栈视图定义用户界面的行或列，堆栈视图根据以下属性来排列其子视图。
+[上一篇](https://github.com/pro648/tips/wiki/Auto%20Layout%E7%9A%84%E4%BD%BF%E7%94%A8)文章介绍了如何使用Auto Layout，这一篇文章主要介绍*堆栈视图(Stack View)*。*Stack View*提供了一种轻松的方式来使用Auto Layout，不需要引入复杂的约束。单个堆栈视图定义用户界面的行或列，堆栈视图根据以下属性来排列其子视图。
 
 - **axis**：定义*Stack View*的方向，水平方向或竖直方向，只适用于`UIStackView`。`NSStackView`中定义方向使用`orientation`属性。
 - **distribution**：设定视图沿轴线的排布方式。
@@ -12,15 +12,15 @@
 
 > `UIStackView`适用于iOS 9.0+和tvOS 9.0+，`NSStackView`适用于macOS 10.9+。这篇文章只讲解`UIStackView`。
 
-使用*Stack View*时可以先从对象库中拖拽出*Horizontal Stack View*或*Vertical Stack View*到*storyboard*，后把需要添加的视图放进*Stack View*；也可以先添加视图，后点击*Auto Layout*工具*Embed in Stack*，*Auto Layout*会根据视图布局插入水平或垂直堆栈视图，也可以点击*Editor* > *Embed In* > *Stack View*插入堆栈视图，与点击*Embed In Stack*插入没有区别。
+使用*Stack View*时可以先从对象库中拖拽出*Horizontal Stack View*或*Vertical Stack View*到*storyboard*，后把需要添加的视图放进*Stack View*；也可以先添加视图，后点击Auto Layout工具*Embed in Stack*，Auto Layout会根据视图布局插入水平或垂直堆栈视图，也可以点击*Editor* > *Embed In* > *Stack View*插入堆栈视图，与点击*Embed In Stack*插入没有区别。
 
-#### 创建demo
+## 1. 创建demo
 
 这里使用*Tabbed Application*的模板创建demo，*Product Name*为*StackView*，选择文件位置，创建工程。
 
 下面通过三个示例来学习*Stack View*。
 
-#### 示例1
+## 2. 示例1
 
 打开刚创建demo的*Main.storyboard*，在*First Scene*添加以下视图：第一行为`UILabel`和`UISwitch`，第二行为两个`UIImageView`。
 
@@ -49,7 +49,7 @@
 ![hierarchy](images/StackViewD1Hierarchy.png)
 
 > 使用*Stack View*时一般只需要指定堆栈视图位置，堆栈视图大小会根据子视图大小动态调整。
-> 
+>
 > 堆栈视图中子视图显示顺序由其在`arrangedSubviews`数组的顺序决定。在水平堆栈视图中，视图显示方向与阅读方向一致，`arrangedSubviews`数组中低索引号视图先显示。在垂直堆栈视图中，视图从上向下显示，低索引号视图在上，高索引号视图在下。
 
 当向`arrangedSubviews`数组中添加、移除视图时，或视图被隐藏时，*Stack View*会自动调整布局。
@@ -82,9 +82,9 @@
 
 ![AxisChange](images/StackViewD1AxisChange.gif)
 
-#### 示例2
+## 3. 示例2
 
-通过`示例1`我们可以在*runtime*手动修改堆栈视图`axis`，但更好的方式是*Stack View*自动跟随设备旋转。例如，当设备从*竖屏(protrait)*旋转为*横屏(landscape)*时，堆栈视图`axis`属性自动从`UILayoutConstraintAxisVertical`调整为`UILayoutConstraintAxisHorizontal`。
+通过`示例1`我们可以在*runtime*手动修改堆栈视图`axis`，但更好的方式是*Stack View*自动跟随设备旋转。例如，当设备从*竖屏(portrait)*旋转为*横屏(landscape)*时，堆栈视图`axis`属性自动从`UILayoutConstraintAxisVertical`调整为`UILayoutConstraintAxisHorizontal`。
 
 进入*Second Scene*，添加两个`UIImageView`，其`contentMode`属性为*Aspect Fit*，图片分别为*Heart*、*Star*，可以通过文章底部网址下载源码获取图片。选中两个`UIImageView`插入一个*Horizontal*堆栈视图。堆栈视图与*Leading*、*Trailing*、*Top*、*Bottom*距离分别为`0`、`0`、`Standard Value`、`Standard Value`。*Stack View*其它属性如下：
 
@@ -113,9 +113,13 @@
 
 你还可以通过相同方式，添加一个当宽度为*compact*、高度为*regular*时`spacing`属性，一般不需要添加其它属性。
 
-现在运行app，当模拟器竖屏时，堆栈视图的*axis*是垂直的；当模拟器横屏时，堆栈视图的*axis*是水平的。
+现在运行app，当竖屏时，堆栈视图的*axis*是垂直的；当横屏时，堆栈视图的*axis*是水平的。
 
-#### 示例3
+![StackViewAxis](images/StackViewAxis.gif)
+
+
+
+## 4. 示例3
 
 *Stack View*主要优点之一是会自动为其每个子视图创建自动布局约束，也可以对这些子视图的大小和位置进行设置。
 
@@ -199,21 +203,13 @@
 }
 ```
 
-运行app，现在可以添加、移除五角星。改变模拟器方向并添加、移除五角星，可以看到app如何调整自身布局。效果图如下：
+运行app，现在可以添加、移除五角星，且视图会随着设备旋转自动调整布局。
 
-竖屏效果
+![StackView](images/StackViewD3.gif)
 
-![Portrait](images/StackViewD3Portrait.gif)
-
-横屏效果
-
-![Landscape](images/StackViewD3Landscape.gif)
-
-#### 总结
+## 总结
 
 通过这篇文章，可以看到`UIStackView`极大降低了用户界面开发难度，简化了许多工作，仅仅添加少量约束便可实现自动布局。在布局时，应该优先考虑使用*Stack View*来布局界面。
-
----
 
 Demo名称：StackView   
 源码地址：<https://github.com/pro648/BasicDemos-iOS>
@@ -223,7 +219,5 @@ Demo名称：StackView
 1. [Stacks](https://github.com/kharrison/CodeExamples/tree/master/Stacks)
 2. [iOS 9: Getting Started with UIStackView](https://code.tutsplus.com/tutorials/ios-9-getting-started-with-uistackview--cms-24193)
 3. [What are the different UIStackView distribution types?](https://www.hackingwithswift.com/example-code/uikit/what-are-the-different-uistackview-distribution-types)
-
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
 
 
