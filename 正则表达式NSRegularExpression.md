@@ -2,11 +2,11 @@
 
 在文本编辑器中，正则表达式可以用来检索、替换匹配某个模式的文本。如，三个字母后跟三位数字，三个字母后跟冒号。使用这种模式匹配可以验证电话号码、邮箱地址、用户输入文本等内容是否符合格式要求，也可以执行替换等高级操作。
 
-通过这篇文章，你将学会如何使用正则表达式检索符合某个模式的文本、替换文本，检验用户输入内容是否符合要求格式，查找并突出显示文本。
+通过这篇文章，你将学会如何使用正则表达式检索符合某个模式的文本、替换文本，检验用户输入内容是否符合格式要求，查找并突出显示文本。
 
-#### 基本语法
+## 1. 基本语法
 
-一个正则表达式通常被称为一个*模式（pattern）*，为用来描述或匹配符合某个句法规则的字符串。例如：`pro648`和`Pro648`这两个字符串都可以由`(p|P)ro648`这个模式描述。大部分正则表达式的形式都有如下结构：
+一个正则表达式通常被称为一个*模式（pattern）*，为用来描述或匹配符合某个句法规则的字符串。例如：`pro648`和`Pro648`这两个字符串都可以由`(p|P)ro648`这个模式描述。大部分正则表达式都有如下结构：
 
 ##### 选择
 
@@ -14,23 +14,23 @@
 
 ##### 匹配
 
-*圆括号 ( )*可以用来定义操作符的范围和优先级。例如：`gr(a|e)y`与`gray|grey`相同，`(grand)?father`匹配*father*或*grandfather*。
+*圆括号 ( )*可以用来定义操作符的范围和优先级。例如：`gr(a|e)y`与`gray|grey`相同，`(grand)?father`匹配*father*和*grandfather*。
 
 ##### 限定符
 
-限定符用来指定正则表达式的一个给定组建必需要出现多少次才能满足匹配。最常见的数量限定符包括`+`、`?`、`*`。不添加限定符表示出现且只出现一次。
+限定符用来指定正则表达式的一个给定组件必需要出现多少次才能满足匹配。最常见的数量限定符包括`+`、`?`、`*`。不添加限定符表示出现且只出现一次。
 
-- `+`：代表前面的字符至少出现一次（1次、或多次）。如：`Goo+gle`可以匹配*google*、*gooogle*、*goooogle*等，但不匹配*gogle*。
+- `+`：代表前面的字符至少出现一次（1次、或多次）。如：`goo+gle`可以匹配*google*、*gooogle*、*goooogle*等，但不匹配*gogle*。
 - `?`：代表前面的字符最多出现一次（0次，或1次）。如：`colou?r`可以匹配*color*或*colour*。
-- `*`：代表前面的字符可以不出现、出现一次、多次（0次，或1次，或多次）。如：`p*ro648`可以匹配*ro648*、*pro648*、*ppro648*、*pppro648*等。
+- `*`：代表前面的字符可以不出现、出现一次、多次（0次，1次，或多次）。如：`p*ro648`可以匹配*ro648*、*pro648*、*ppro648*、*pppro648*等。
 
 > 在这篇文章会创建一系列Regex，如果你想更直观观察、测试结果，可以使用[在线正则表达式](http://tool.oschina.net/regex)工具。
 
 上述的这些构造子可以自由组合，下面是常用正则表达式符号，
 
-#### NSRegularExpression参照表
+## 2. NSRegularExpression参照表
 
-正则表达式语法很简洁，经常会出现多种符号结合使用。下面是常用正则表达式符号含义汇总表。你可以点击[这里](https://github.com/pro648/tips/wiki/iOS%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E8%AF%AD%E6%B3%95%E5%85%A8%E9%9B%86)收藏这份正则表达式语法含义表。
+正则表达式语法很简洁，一般多种符号组合使用。下面是常用正则表达式符号含义汇总表。你可以点击[这里](https://github.com/pro648/tips/wiki/iOS%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E8%AF%AD%E6%B3%95%E5%85%A8%E9%9B%86)收藏这份正则表达式语法含义表。
 
 - 特殊字符
 
@@ -42,106 +42,101 @@
 
 - 元字符
 
-|字符|描述|
-|---|----|
-|[pattern]|匹配pattern中的任一字符。如：[a-z]匹配a-z的任一字符。|
-|.|匹配`\n`之外的任何字符。|
-|^|匹配字符的开始位置。|
-|$|匹配字符的结束位置。|
-|\ |将下一个字符标记为一个特殊字符、或一个原义字符、或一个向后引用。如：`n`匹配字符*n*，`\n`匹配一个换行符。序列`\\`匹配\，`\(`匹配( 。
-|\b|匹配单词边界，边界发生在单词(\w)和非单词(\W)字符之间的转换处。如：`ne\b`可以匹配*throne*中的*ne*，但不能匹配*Chinese*中的*ne*，也能匹配`throne!`中的*ne*，因为`!`是非单词。|
-|\B|匹配非单词边界。`ne\B`可以匹配*Chinese*中的*ne*，不能匹配*throne*中的*ne*。|
-|\cX|匹配control-X字符。如：\cM匹配一个control-M或回车符。X的值必需为a-z或A-Z之一。否则，c将被视为一个原义的`c`字符。|
-|\d|匹配一个数字字符，等价于[0-9]。|
-|\D|匹配一个非数字字符，等价于[^0-9]。|
-|\f|匹配一个换页符。|
-|\n|匹配一个换行符。|
-|\s|匹配任何空白符，包括空格、制表符、换页符等等。等价于[\t\n\f\r\p{Z}]|
-|\S|匹配任何非空字符。|
-|\w|匹配包括下划线的任何单词字符。等价于[a-zA-Z0-9]。|
-|\W|匹配任何非单词字符。等价于[^a-zA-Z0-9]。|
+| 字符        | 描述                                       |
+| --------- | ---------------------------------------- |
+| [pattern] | 匹配pattern中的任一字符。如：[a-z]匹配a-z的任一字符。       |
+| .         | 匹配`\n`之外的任何字符。                           |
+| ^         | 匹配字符的开始位置。                               |
+| $         | 匹配字符的结束位置。                               |
+| \         | 将下一个字符标记为一个特殊字符、或一个原义字符、或一个向后引用。如：`n`匹配字符*n*，`\n`匹配一个换行符。序列`\\`匹配\，`\(`匹配( 。 |
+| \b        | 匹配单词边界，边界发生在单词(\w)和非单词(\W)字符之间的转换处。如：`ne\b`可以匹配*throne*中的*ne*，但不能匹配*Chinese*中的*ne*，也能匹配`throne!`中的*ne*，因为`!`是非单词。 |
+| \B        | 匹配非单词边界。`ne\B`可以匹配*Chinese*中的*ne*，不能匹配*throne*中的*ne*。 |
+| \cX       | 匹配control-X字符。如：\cM匹配一个control-M或回车符。X的值必需为a-z或A-Z之一。否则，c将被视为一个原义的`c`字符。 |
+| \d        | 匹配一个数字字符，等价于[0-9]。                       |
+| \D        | 匹配一个非数字字符，等价于[^0-9]。                     |
+| \f        | 匹配一个换页符。                                 |
+| \n        | 匹配一个换行符。                                 |
+| \s        | 匹配任何空白符，包括空格、制表符、换页符等等。等价于[\t\n\f\r\p{Z}] |
+| \S        | 匹配任何非空字符。                                |
+| \w        | 匹配包括下划线的任何单词字符。等价于[a-zA-Z0-9]。           |
+| \W        | 匹配任何非单词字符。等价于[^a-zA-Z0-9]。               |
 
 - 运算符
 
-|字符|描述|
-|---|---|
-|\|| 或，`A\|B`匹配*A*或*B*|
-|*|匹配零次、或多次，尽可能多的匹配，即贪婪模式(greediness)。如：`zo*`能匹配*z*、*zo*、*zoo*等。`*`等价于`{0,1}`。|
-|+|一次、或多次，尽可能多的匹配。如：`zo+`能匹配*zo*以及*zoo*，但不能匹配*z*，`+`等价于`{1,}`。|
-|?|匹配零次、一次，优先匹配一次。`(n)?ever`可以匹配*never*以及*ever*。`?`等价于`{0,1}`。|
-|{n}|匹配n次。n为非负整数，大括号内不能有空格。如：`o{2}`不能匹配*word*中的*o*，但能匹配*Google*中的两个*o*。|
-|{n,}|至少匹配n次，尽可能多的匹配。n为非负整数。`0{2,}`不能匹配*word*中的*o*，但能匹配*gooooogle*中的所有*o*|
-|{n,m}|至少匹配n次，最多匹配m次，尽可能多的匹配。n和m均为非负整数，且n<=m。|
-|*?|匹配零次、或多次。尽可能少的匹配，即懒惰模式(laziness)。|
-|+?|匹配一次、或多次，尽可能少的匹配。|
-|??|匹配零次、或一次，优先匹配零次。|
-|{n}?|匹配n次。|
-|{n,}?|至少匹配n次，但不超过整体模式匹配所需。|
-|{n,m}?|匹配n至m次，尽可能少的匹配，但不少于n次。|?|匹配0次、或1次，优先0次。|
-|*+|匹配零次、或多次。第一次遇到时，尽可能多地匹配，即使整体匹配失败，也不回溯，称为*Possessive Match*。点击查看[possessive match和贪婪匹配](https://github.com/pro648/tips/wiki/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8Fpossessive%E3%80%81greediness%E5%92%8Claziness%E5%8C%BA%E5%88%AB)区别。|
-|++|匹配一次、或多次。*Possessive Match*。|
-|?+|匹配零次、或一次。*Possessive Match*。|
-|{n}+|匹配n次。|
-|{n,}+|至少匹配n次。*Possessive Match*。|
-|{n,m}+|匹配n至m次，*Possessive Match*。|
-|(pattern)|匹配*pattern*，并捕获这一匹配的捕获组，该子字符串用于向后引用。|
-|(?:pattern)|匹配*pattern*但不捕获这一匹配的子字符串，也就是说这是一个不捕获匹配，不存储匹配的子字符串用于向后引用，比捕获组高效。|
-|(?=pattern)|正向肯定预查（Look-ahead assertion)。在任何匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配。如：`Windows(?=7\|8\|8.1\|10)`能匹配*Windows10*中的*Windows*，但不能匹配*Windowsxp*中的*Windows*。预查不消耗字符，也就是在一个匹配发生后，在最后一次匹配之后立即开始下一次匹配的搜索，而不是从包含预查的字符之后开始。|
-|(?!pattern)|正向否定预查（ Negative look-ahead assertion)，在任何不匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配。如：`Windows(?!7\|8\|8.1\|10)`能匹配*Windowsxp*中的*Windows*，但不能匹配*Windows10*中的*Windows*。预查不消耗字符。|
-|(?<=pattern)|反向肯定预查（Look-behind assertion)，与正向肯定预查类似，只是方向相反。如：`(?<=7\|8\|8.1\|10)Windows`能匹配*7Windows*中的*Windows*，但不能匹配*xpWindows*中的*Windows*。|
-|(?<!pattern)|反向否定查询（Negative Look-behind assertion），与正向否定预查类似，只是方向相反。如：`(?<!7\|8\|8.1\|10)Windows`能匹配*xpWindows*中的*Windows*，但不能匹配*7Windows*中的*Windows*。|
+| 字符           | 描述                                       |
+| ------------ | ---------------------------------------- |
+| \|           | 或，`A\|B`匹配*A*或*B*                        |
+| *            | 匹配零次、或多次，尽可能多的匹配，即贪婪模式(greediness)。如：`zo*`能匹配*z*、*zo*、*zoo*等。`*`等价于`{0,1}`。 |
+| +            | 一次、或多次，尽可能多的匹配。如：`zo+`能匹配*zo*以及*zoo*，但不能匹配*z*，`+`等价于`{1,}`。 |
+| ?            | 匹配零次、一次，优先匹配一次。`(n)?ever`可以匹配*never*以及*ever*。`?`等价于`{0,1}`。 |
+| {n}          | 匹配n次。n为非负整数，大括号内不能有空格。如：`o{2}`不能匹配*word*中的*o*，但能匹配*Google*中的两个*o*。 |
+| {n,}         | 至少匹配n次，尽可能多的匹配。n为非负整数。`0{2,}`不能匹配*word*中的*o*，但能匹配*gooooogle*中的所有*o* |
+| {n,m}        | 至少匹配n次，最多匹配m次，尽可能多的匹配。n和m均为非负整数，且n<=m。   |
+| *?           | 匹配零次、或多次。尽可能少的匹配，即懒惰模式(laziness)。        |
+| +?           | 匹配一次、或多次，尽可能少的匹配。                        |
+| ??           | 匹配零次、或一次，优先匹配零次。                         |
+| {n}?         | 匹配n次。                                    |
+| {n,}?        | 至少匹配n次，但不超过整体模式匹配所需。                     |
+| {n,m}?       | 匹配n至m次，尽可能少的匹配，但不少于n次。                   |
+| *+           | 匹配零次、或多次。第一次遇到时，尽可能多地匹配，即使整体匹配失败，也不回溯，称为*Possessive Match*。点击查看[possessive match和贪婪匹配](https://github.com/pro648/tips/wiki/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8Fpossessive%E3%80%81greediness%E5%92%8Claziness%E5%8C%BA%E5%88%AB)区别。 |
+| ++           | 匹配一次、或多次。*Possessive Match*。             |
+| ?+           | 匹配零次、或一次。*Possessive Match*。             |
+| {n}+         | 匹配n次。                                    |
+| {n,}+        | 至少匹配n次。*Possessive Match*。               |
+| {n,m}+       | 匹配n至m次，*Possessive Match*。               |
+| (pattern)    | 匹配*pattern*，并捕获这一匹配的捕获组，该子字符串用于向后引用。     |
+| (?:pattern)  | 匹配*pattern*但不捕获这一匹配的子字符串，也就是说这是一个不捕获匹配，不存储匹配的子字符串用于向后引用，比捕获组高效。 |
+| (?=pattern)  | 正向肯定预查（Look-ahead assertion)。在任何匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配。如：`Windows(?=7\|8\|8.1\|10)`能匹配*Windows10*中的*Windows*，但不能匹配*Windowsxp*中的*Windows*。预查不消耗字符，也就是在一个匹配发生后，在最后一次匹配之后立即开始下一次匹配的搜索，而不是从包含预查的字符之后开始。 |
+| (?!pattern)  | 正向否定预查（ Negative look-ahead assertion)，在任何不匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配。如：`Windows(?!7\|8\|8.1\|10)`能匹配*Windowsxp*中的*Windows*，但不能匹配*Windows10*中的*Windows*。预查不消耗字符。 |
+| (?<=pattern) | 反向肯定预查（Look-behind assertion)，与正向肯定预查类似，只是方向相反。如：`(?<=7\|8\|8.1\|10)Windows`能匹配*7Windows*中的*Windows*，但不能匹配*xpWindows*中的*Windows*。 |
+| (?<!pattern) | 反向否定查询（Negative Look-behind assertion），与正向否定预查类似，只是方向相反。如：`(?<!7\|8\|8.1\|10)Windows`能匹配*xpWindows*中的*Windows*，但不能匹配*7Windows*中的*Windows*。 |
 
 - 其它
 
-|符号|描述|
-|----|---|
-|\n|向后引用，匹配第n个捕获组。其中，1<= 正整数n <=捕捉组总数。|
-|$n|n为非负整数，向后引用第n个捕捉组，0<= n <=捕捉组总数。$后没有数字时该符号没有任何特殊含义。
+| 符号   | 描述                                       |
+| ---- | ---------------------------------------- |
+| \n   | 向后引用，匹配第n个捕获组。其中，1<= 正整数n <=捕捉组总数。       |
+| $n   | n为非负整数，向后引用第n个捕捉组，0<= n <=捕捉组总数。$后没有数字时该符号没有任何特殊含义。 |
 
 - 优先级
 
 在这些运算符同时出现时，按照下面的优先级进行操作。
 
-|优先级|符号|
-|-----|---|
-|最高| \ |
-|高|( )、(?: )、(?= )、[ ]|
-|中|*、+、?、{n}、{n,}、{n,m}|
-|低|^、$、中介字符|
-|最低|\||
+| 优先级  | 符号                   |
+| ---- | -------------------- |
+| 最高   | \                    |
+| 高    | ( )、(?: )、(?= )、[ ]  |
+| 中    | *、+、?、{n}、{n,}、{n,m} |
+| 低    | ^、$、中介字符             |
+| 最低   | \|                   |
 
 > 如果想要收藏上面的参照表备用，打开[iOS正则表达式语法全集](https://github.com/pro648/tips/wiki/iOS%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E8%AF%AD%E6%B3%95%E5%85%A8%E9%9B%86)网页加入书签。
 
-#### 在iOS中使用正则表达式
+## 3. 在iOS中使用正则表达式
 
 现在我们已经了解了regex的基本内容，下面开始学习在iOS中如何使用regex。
 
-这篇文章的重点在于regex，这里不再描述其它细节问题，请直接下载[`NSRegularExpression模板`](https://github.com/pro648/BasicDemos-iOS)文件。下载完成后，在xcode中运行该模板。
+这篇文章的重点在于regex，这里不再描述其它细节问题，请直接下载[NSRegularExpression模板](https://github.com/pro648/BasicDemos-iOS)文件。下载完成后，在xcode中运行该模板，可以看到这个demo的界面部分已经完成，只剩*Regular Expression*部分。如下所示：
 
-这个demo的界面部分已经完成，只剩*Regular Expression*部分。
-
-下面是demo界面的运行截图。
-
-![First](images/RegexFirst.png)
-![Search](images/RegexSearch.png)
-![Second](images/RegexSecond.png)
-![Third](images/RegexThird.png)
+![Regex](images/RegexPreview.gif)
 
 在这个demo里，正则表达式有以下三项用途：
 
 1. 进行文本查找、替换。
-2. 验证用户输入文本是否符合规范格式。
+2. 验证用户输入文本是否符合格式要求。
 3. 自动格式化用户输入文本。
 
-#### 查找和替换
+`First`、`Second`和`Third`视图控制器对应实现上述三项功能。
+
+## 4. 查找和替换
 
 在这个demo里，查找和替换功能实现过程如下：
 
-- `FirstViewController`上有一个仅读的文本`UITextView`，文本视图内包含需要处理的文本。
-- 点击导航栏上的搜索按钮，会以模特形式呈现`SearchViewController` 
-- 在`SearchViewController` 的文本框中输入相关信息，点击`Search`按钮。
-- 此时，app会退出`SearchViewController` ，并在`UITextView`突出显示所有匹配文本。
-- 如果开启了`SearchViewController` 中的`Replace`选项，app会执行查找并替换功能。
+1. `FirstViewController`上有一个仅读的文本`UITextView`，文本视图内包含需要处理的文本。
+2. 点击导航栏上的搜索按钮，会以模态形式呈现`SearchViewController` 
+3. 在`SearchViewController` 的文本框中输入相关信息，点击`Search`按钮。
+4. 此时，app会退出`SearchViewController` ，并在`UITextView`突出显示所有匹配文本。
+5. 如果开启了`SearchViewController` 中的`Replace`选项，app会执行查找并替换功能。
 
 点击`FirstViewController` 导航栏上的`Bookmarks`按钮可以突出显示`UITextView`中任何日期、时间和地址。为了简单起见，这里不会包括所有格式的日期、时间和地址。在这篇文章结束前，再来实现这项功能。
 
@@ -257,7 +252,9 @@
 7. 替换刚刚突出显示的属性字符串。为此，从可见范围的`visibleRange`创建`CFRange`类型的`visibleRange_CF`。获取文本视图中属性文本的可变副本并执行替换。
 8. 用突出显示的属性文本替换之前属性文本，用以更新`UITextView`。
 
-在app中实现搜索、突出显示和渲染属性字符串是一个非常实用的功能，但也会带来性能成本，特被是文本很长时。为了高效实现这些功能，可以只对可见区域执行查找、突出显示等操作。
+> `matchesInString:options:range:`是调用`enumerateMatchesInString:options:range:usingBlock:` 的便捷方法。也就是说，即使你使用`matchesInString:options:range:`方法，系统最后调用的也是`enumerateMatchesInString:options:range:usingBlock:`方法。所以注释5和6可以写为一行代码。
+
+在app中实现搜索、突出显示和渲染属性字符串是一个非常实用的功能，但也会带来性能成本，特别是文本很长时。为了高效实现这些功能，可以只对可见区域执行查找、突出显示等操作。
 
 然而，当你滑动文本视图时，可见区域没有执行查找、突出显示等操作。所以，需要一个在滑动时不断更新UI的机制。为实现该功能，需要实现两个`UIScrollViewDelegate`代理方法，以便在滑动视图时更新文本内容。
 
@@ -288,12 +285,11 @@
 
 运行demo，在`searchTextField`中输入要查找的字符串*pattern*，按照需要设置其它选项，点击*Search*按钮进行查找，匹配项显示如下。
 
-![search](images/RegexSearchReplace.png)
-![search](images/RegexSearchResult.png)
+![Search&Replace](images/RegexSearchReplace.gif)
 
 滑动文本视图，可以看到字符串*you*和*your*均以黄色突出显示。你可自行测试查找替换功能是否可用。
 
-#### 数据验证
+## 5. 数据验证
 
 很多app中都会有提供用户输入文本的文本框，如账户名、手机号码、email地址等。一般会对这些输入的文本进行检查，用以确保其符合规范，同时提示用户。
 
@@ -389,12 +385,12 @@
 ![Validation](images/RegexValidation.png)
 
 > 如果你对非捕捉、捕捉和向后引用有疑惑，可以对比查看以下表达式：
-> 
+>
 > - *Pattern*为`@”(^\\s+)|(\\s+$)”`，替换文本为`@"BOO"`。
 > - *Pattern*为`@”(?:^\\s+)|(\\s+$)”`，替换文本为`@”$1BOO”`。
 > - *Pattern*为`@”(?:^\\s+)|(\\s+$)”`，替换文本为`@”$2BOO”`。
 
-#### 处理多种格式模式
+## 6. 处理多种格式模式
 
 在上一部分，为了使用正则表达式匹配日期，*pattern*指定了dd-mm-yyyy、dd/mm/yyyy或dd.mm.yyyy三种格式。但如果用户输入的日期格式为dd\mm\yyyy，此时数据验证就会失败。如果想要指定某一种格式需要如何做呢？
 
@@ -402,7 +398,7 @@
 
 为了强制输入的数据符合指定格式，有以下三种方法：
 
-1. 显示默认键盘，截取用户输入的内容。当有无效字符输入时，不显示该无效字符。缺点是：不是很用户友好，用户输入非法字符时，没有任何反应。
+1. 显示默认键盘，截取用户输入的内容。当有无效字符输入时，不显示该无效字符。缺点是：用户输入非法字符时，没有任何反应，用户体验很差。
 2. 显示自定义的键盘，只显示符合规范的字符。缺点：工作量太大。
 3. 显示数字键盘，截取用户输入的内容，并在指定位置插入连接符`-`。缺点：用户从其它地方复制，在这里直接粘贴时会遇到问题。
 
@@ -410,7 +406,7 @@
 
 打开`ThirdViewController.m`，在`textField: shouldChangeCharactersInRange: replacementString: `方法内查看app如何截取用户输入的内容、添加和移除连接符。
 
-你所需要做的所有工作就是添加一个匹配*社会保障号码(xxx-xx-xxxx)*的*pattern*，该*pattern*由三个数字，后面跟随一个连接符，后面是两个数字，后面跟随一个连接符，最后是四个数字。
+你所需要做的所有工作就是添加一个匹配社会保障号码(xxx-xx-xxxx)的*pattern*，该*pattern*由三个数字，后面跟随一个连接符，后面是两个数字，后面跟随一个连接符，最后是四个数字。
 
 > 在实际应用中，社会保障号码有更多格式要求。对于本篇文章，只需要符合xxx-xx-xxxx格式。
 
@@ -426,7 +422,7 @@
 
 ![Verfication](images/RegexVerfication.png)
 
-#### 处理多个搜索结果
+## 7. 处理多个搜索结果
 
 目前尚未实现`FirstViewController`导航栏上书签按钮的功能，当点击书签按钮时，app突出显示所有日期、时间、地址字符串。
 
@@ -479,6 +475,4 @@ Demo名称：RegularExpression
 1. [NSRegularExpression Tutorial and Cheat Sheet](https://www.raywenderlich.com/30288/nsregularexpression-tutorial-and-cheat-sheet)
 2. [正则表达式-维基百科](https://zh.wikipedia.org/wiki/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F)
 3. [The Stack Overflow Regular Expressions FAQ](https://stackoverflow.com/questions/22937618/reference-what-does-this-regex-mean/22944075#22944075)
-
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
 
