@@ -1,19 +1,19 @@
 
-*块block*是添加到C、Objective-C和C++的语言级功能。它允许你创建不同的代码段，可以像传值一样传递给方法或函数。块是Objective-C对象，也就是说它们可以被添加到像`NSArray`和`NSDictionary`这样的集合中，其还具有从封闭范围捕获值的能力。
+块（block）是添加到C、Objective-C和C++的语言级功能。它允许你创建不同的代码段，可以像传值一样传递给方法或函数。块是Objective-C对象，也就是说它们可以被添加到像`NSArray`和`NSDictionary`这样的集合中，其还具有从封闭范围捕获值的能力。
 
 块是一个独立的代码片段，始终存在于另一个编程结构的范围内，如在一个方法的主体。块可以捕获块外变量的值，但外部对于块内发生的事情一无所知。在块内不能直接修改局部变量的值，如需修改需用`__block`修饰局部变量。
 
-#### 创建demo
+## 1. 创建demo
 
 这篇文章演示的应用程序由多个彼此独立的部分组成，代码运行结果可以在控制台输出，但为了介绍使用block传值，这里使用*Single View Application*模板，*Product Name*为*Block*。
 
-> 具体步骤这里不再叙述。如果需要帮助，可以查看我另一篇文章的[创建demo步骤](https://github.com/pro648/tips/wiki/NSURLSession%E7%9A%84%E4%BD%BF%E7%94%A8%EF%BC%88%E4%B8%80%EF%BC%89#简单应用)，与这篇文章步骤一致。
-> 
 > 在这篇文章里，没有特殊说明位置的代码都可以写在`ViewController.m`文件的`viewDidLoad`方法中。运行可以在控制台输出。
 
-#### Block的声明、定义、赋值与调用
+## 2. Block的声明、定义、赋值与调用
 
-##### Block的声明
+![Block](images/Block.jpeg)
+
+### 2.1 Block的声明
 
 Block声明遵循以下语法：
 
@@ -37,9 +37,9 @@ Block声明的语法和C函数非常相似，不同之处在于block有*脱字�
     NSString *(^composeName)(NSString *, NSString *);   // 返回类型为NSString 两个参数均为NSString类型 参数名称可以省略
 ```
 
-你会发现，上面的块中最后一个块的参数被省略掉了。事实上，为块的参数添加名称仅有助于开发人员记住其功能，编译器会忽略参数名称。所以，上面所有块声明中的参数名称都可以省略。
+可以看到，最后一个块的参数名称被省略掉了。事实上，为块的参数添加名称仅有助于开发人员记住其用途，编译器会忽略参数名称。所以，上面所有块声明中的参数名称都可以省略。
 
-##### Block变量的定义
+### 2.2 Block变量的定义
 
 Block的定义遵循以下语法：
 
@@ -67,7 +67,7 @@ return 返回值	// 如果返回值类型是void，则没有return
 
 一般，block的定义会被赋值给变量，或者在方法调用时将块的定义作为完成处理程序。
 
-##### Block的赋值与调用
+### 2.3 Block的赋值与调用
 
 下面是完整的块声明、赋值、调用。
 
@@ -102,11 +102,11 @@ return 返回值	// 如果返回值类型是void，则没有return
 multiplyTwoValues 2.200000
 ```
 
-#### Block内捕获局部变量
+## 3. Block内捕获局部变量
 
 除了包含可执行代码，块还具有捕获块以外的值的能力。如果在一个方法内声明了一个块，该块可以获取方法内任何变量，也就是可以获取局部变量。
 
-##### 1.Block可以捕获局部变量的值
+### 3.1 Block可以捕获局部变量的值
 
 在`ViewController.m`添加一个`testBlockStorageType`的方法，在该方法内添加一个块，在块内尝试获取方法内变量的值。最后记得在`viewDidLoad`方法中调用该方法。
 
@@ -135,7 +135,7 @@ multiplyTwoValues 2.200000
 Integer is 648
 ```
 
-##### 2.Block不能修改局部变量的值
+### 3.2 Block不能修改局部变量的值
 
 Block可以捕获局部变量的值，默认获取到的值是只读的，也就是说block不能改变局部变量的值。如果在块内尝试改变局部变量的值，会出现错误提示。
 
@@ -159,7 +159,7 @@ Block可以捕获局部变量的值，默认获取到的值是只读的，也就
 Variable is not assignable(missing __block type specifier)
 ```
 
-##### 3.Block在定义时具有了值
+### 3.3 Block在定义时具有了值
 
 如果在块定义后、调用前改变局部变量的值，如下：
 
@@ -183,7 +183,7 @@ Integer is 648
 
 `anInteger`的值是`648`，而不是`64`，这是因为变量`anInteger`在定义块时已经具有了值，而不是在块执行的时候。
 
-##### 用`__block`修饰局部变量
+### 3.4 用`__block`修饰局部变量
 
 如果需要在块内修改局部变量的值，可以使用`__blcok`修饰局部变量的值。修饰后的局部变量保存于块和局部变量的共享存储中。
 
@@ -232,9 +232,9 @@ Integer is 648
 Value of original varialbe is now: 100
 ```
 
-#### Block内捕获全局变量
+## 4. Block内捕获全局变量
 
-##### 1.在block中可以捕获全局变量的值
+### 4.1 在block中可以捕获全局变量的值
 
 打开`ViewController.h`，在`interface`前声明全局变量如下：
 
@@ -264,7 +264,7 @@ int gGlobalVar = 5;
 gGlobalVar is: 5
 ```
 
-##### 2.在block中可以直接修改全局变量的值
+### 4.2 在block中可以直接修改全局变量的值
 
 在块内修改全局变量的值不需要在全局变量前添加修饰，可以直接修改。
 
@@ -287,7 +287,7 @@ gGlobalVar is: 5
 Value of original gGlobalVar is: 3
 ```
 
-##### 3.在定义block后、调用前改变全局变量的值，在调用block时，全局变量值是修改后的值。
+### 4.3 在定义block后、调用前改变全局变量的值，在调用block时，全局变量值是修改后的值。
 
 ```
 - (void)testBlockStorageType{
@@ -309,7 +309,7 @@ gGlobalVar is: 7
 Value of original gGlobalVar is: 3
 ```
 
-#### Block捕获静态变量
+## 5. Block捕获静态变量
 
 在`ViewController.m`接口和实现部分中间声明静态变量。
 
@@ -330,12 +330,12 @@ static int age = 20;
 3. 在块定义后、调用前修改静态变量的值，调用时静态变量的值是修改后的值。
 
 > 总结，块可以获取块外部的值。
-> 
+>
 > 用`__block`修饰的局部变量才可以修改，全局变量、静态变量不需修饰可以直接修改。
-> 
+>
 > 在块定义后、调用前修改变量的值，调用时全局变量和静态变量统一为修改后的值；对于局部变量则是：如果局部变前有`__block`修饰，则为修改后的值，否则为修改前的值。
 
-#### 将块作为方法或函数的参数传递
+## 6. 将块作为方法或函数的参数传递
 
 在前面的示例中，block均是定义后立即调用。在实际应用中，通常将块传递给其它地方的函数或方法。例如：可以使用Grand Central Dispatch在后台调用块，或者定义一个块来表示要重复调用的任务，如枚举集合。
 
@@ -412,7 +412,7 @@ handler 8
 
 > 如果你对*委托(delegation)*的使用有疑惑，可以查看我的另一篇文章[如何使用委托](https://github.com/pro648/tips/wiki/%E5%A7%94%E6%89%98%E3%80%81%E9%80%9A%E7%9F%A5%E4%BC%A0%E5%80%BC%E7%9A%84%E7%94%A8%E6%B3%95%E4%B8%8E%E5%8C%BA%E5%88%AB)。
 
-#### 避免循环引用
+## 7. 避免循环引用
 
 如果在块中用到`self`，需要考虑其对内存管理的影响。
 
@@ -481,7 +481,7 @@ handler 8
 
 在上面代码中，需要先将`weakSelf`转换为强引用的`vc`，判断`vc`是否存在。不能先判断`weakSelf`是否存在，后转换为`vc`，因为可能判断时`weakSelf`存在，转换时已被释放。
 
-#### 总结
+## 总结
 
 块功能强大，可以让代码更有条理、易于控制，但对于某些任务，使用委托或其它编程方法可能更为高效。从现在开始，我们可以在代码中更多使用块，并在更高级别上利用Objective-C。
 
@@ -493,5 +493,3 @@ Demo名称：Block
 1. [Working with Blocks](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithBlocks/WorkingwithBlocks.html)
 2. [Introduction to Objective-C Blocks](https://www.appcoda.com/objective-c-blocks-tutorial/)
 3. [一篇文章看懂iOS代码块Block](http://www.jianshu.com/p/14efa33b3562#)
-
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
