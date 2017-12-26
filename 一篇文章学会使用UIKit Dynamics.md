@@ -1,6 +1,6 @@
-iOS7增加了UIKit Dynamics库，其集成于`UIKit`框架中，将2D物理引擎引入了`UIKit`，提供了以最简单方式实现真实物理动画功能。`UIKit`动力学的引入，并不是为了替代`CoreAnimation`或`UIView`动画，绝大多数情况下，`CA`或`UIView`动画仍然是最优方案，只有在需要引入逼真交互设计的时候，才需要使用`UIkit`动力学。如果你在开发电子游戏，那么应该使用`SpritKit`。
+iOS 7增加了UIKit Dynamics库，其集成于`UIKit`框架中，将2D物理引擎引入了`UIKit`，提供了以最简单方式实现真实物理动画功能。`UIKit`动力学的引入，并不是为了替代`CoreAnimation`或`UIView`动画，绝大多数情况下，`CA`或`UIView`动画仍然是最优方案，只有在需要引入逼真交互设计的时候，才需要使用`UIKit`动力学。如果你在开发电子游戏，那么应该使用`SpritKit`。
 
-动力项(UIDynamicItem)是任何遵守`UIDynamicItem`协议的对象，相当于现实世界中的一个基本物体。在iOS7及以上版本`UIView`和`UICollectionViewLayoutAttributes`默认实现了上述协议，你也可以自行实现该协议以便在自定义的类中使用动力效果动画(UIDynamicAnimator)，但很少需要这样做。
+动力项(UIDynamicItem)是任何遵守`UIDynamicItem`协议的对象，相当于现实世界中的一个基本物体。自iOS 7开始，`UIView`和`UICollectionViewLayoutAttributes`默认实现了上述协议，你也可以自行实现该协议以便在自定义的类中使用动力效果动画(UIDynamicAnimator)，但很少需要这样做。
 
 动力行为(UIDynamicBehavior)为动力项(UIDynamicItem)提供不同的2D物理动画，即指定`UIDynamicItem`应该如何运动、适用哪些物理规则。在这里`UIDynamicBehavior`类似一个抽象类，没有实现具体行为，因此一般使用这个类的子类来对一组`UIDynamicItem`应遵守的行为规则进行描述。`UIDynamicBehavior`可以独立作用，多个动力行为同时作用时遵守力的合成。
 
@@ -23,7 +23,7 @@ UIKit Dynamics库的核心在于`UIDynamicAnimator`，其封装了底层iOS物�
 
 - allowsRotation：BOOL型值，用于指定`UIDynamicItem`是否旋转。默认值是`YES`。
 - angularResistance：旋转阻力，物体旋转过程的阻力大小。值的范围是`0`到`CGFLOAT_MAX`，值越大，阻力越大。
-- density：动力项的`density`和大小，决定了其在动力行为中能受到力大小。一个100p * 100p的动力项，`density`为`1.0`，施加`1.0`的力，会产生100points每平方秒的加速度。
+- density：动力项的密度（density）和动力项大小（size），决定了其参与`UIKit`动力行为（包括摩擦、碰撞、推动等）的表现。例如，假设有两个相同密度但不同大小的动态项目，item1是100\*100points，item2是100\*200points，即item2的有效质量是item1的二倍，在弹性碰撞时，item1和item2会展现出与自然界相同的动量守恒。一个100p * 100p的动力项，`density`为`1.0`，施加`1.0`的力，会产生100points每平方秒的加速度。
 - elasticity：弹力。范围是`0`到`1.0`，`0`表示没有弹性，`1.0`表示完全弹性碰撞。默认值为`0`。
 - friction：摩擦力。默认值`0`表示没有摩擦力，`1.0`表示很强摩擦。为了取得更大摩擦力，可以使用更大值。
 - resistance：线性阻力。物体移动过程中受到的阻力。默认值`0`表示没有线性阻力，上限`CGFLOAT_MAX`为完全阻力。如果此属性值为`1.0`，则动态项一旦没有作用力会立即停止。
@@ -31,15 +31,15 @@ UIKit Dynamics库的核心在于`UIDynamicAnimator`，其封装了底层iOS物�
 
 目前为止，对UIKit Dynamics的整体介绍已经结束，下一步将通过demo学习具体使用。
 
-#### 创建demo
+## 1. 创建demo
 
-和往常一样，将创建一个demo通过代码练习来学习UIKit Dynamics。
+和往常一样，将在创建的demo上添加代码来学习UIKit Dynamics。
 
-打开Xcode，创建新的工程。选择iOS一栏下的*Application*中的*Single View Application*模板，点击*Next*。在*Product Name*中填写*UIKitDynamics*，*Language*为*Objective-C*。点击*Next*选择文件位置，点击*Create*创建工程。
+打开Xcode，点击File > New > File…，选择iOS > Application > Single View Application模板，点击*Next*；在*Product Name*中填写`UIKitDynamics`，*Language*为*Objective-C*，点击*Next*；选择文件位置，点击*Create*创建工程。
 
 该demo将分为五个部分，为此把`UITabBarController`设置为根控制器。每一部分作为单独视图控制器添加到`UITabBarController`。
 
-选中`ViewController.h`和`ViewController.m`并删除。使用快捷键command+N添加文件，选择iOS中*Source*一栏下*Cocoa Touch Class*模板，点击*Next*。*Class*为*FirstViewController*，*Subclass of*为`UIViewController`。点击*Next*，选择文件位置。点击*Create*创建文件。
+选中`ViewController.h`和`ViewController.m`并删除。使用快捷键command+N添加文件，选择iOS > Source > Cocoa Touch Class模板，点击*Next*；*Class*名称为*FirstViewController*，*Subclass of*为`UIViewController`，点击*Next*；选择文件位置，点击*Create*创建文件。
 
 重复上面添加文件步骤，依次添加下面名称文件：
 
@@ -111,15 +111,15 @@ UIKit Dynamics库的核心在于`UIDynamicAnimator`，其封装了底层iOS物�
 }
 ```
 
-上面的代码非常简单，记得添加图片到*Assets.xcassets*，可以通过文章结束出链接下载源码获取图片。
+上面的代码非常简单，记得添加图片到*Assets.xcassets*，可以通过文章底部链接下载源码获取。
 
-#### 第一部分
+## 2. 重力行为、碰撞行为之初体验
 
-##### 1.重力行为 UIGravityBehavior
+### 2.1 重力行为 UIGravityBehavior
 
 为了体现重力行为作用，我们在`FirstViewController`添加一个圆，填充颜色以使其看起来像一个球。最后为其添加`UIGravityBehavior`。
 
-现在在私有接口部分，声明以下属性：
+进入`FirstViewController.m`文件，在私有接口部分声明以下属性：
 
 ```
 @interface FirstViewController ()
@@ -185,7 +185,7 @@ UIKit Dynamics库的核心在于`UIDynamicAnimator`，其封装了底层iOS物�
 
 ![GravityBehavior](images/Dynamics1Gravity.gif)
 
-到目前为止，重力行为已经可以工作。如果没有添加重力行为，`orangeBall`会在屏幕上部，现在重力效果带动`orangeBall`向下跌落。事实上，`orangeBall`在跌出可见区域后，仍然在继续下滑，下面进行验证。
+现在重力效果带动`orangeBall`向下跌落。事实上，`orangeBall`在跌出可见区域后，仍然在继续下滑，下面进行验证。
 
 `UIDynamicBehavior`类有`void(^action)(void)`块属性，其子类也会继承该属性。`animator`会在每步(step)动画调用该块，也就是`action`中添加的代码会在动力动画运行过程中不断执行。在`testGravity`方法初始化`graviy`后添加以下代码：
 
@@ -203,9 +203,9 @@ UIKit Dynamics库的核心在于`UIDynamicAnimator`，其封装了底层iOS物�
 
 > 如果对块不熟悉，可以查看我的另一篇文章：[Block的用法](https://github.com/pro648/tips/wiki/Block%E7%9A%84%E7%94%A8%E6%B3%95)
 
-##### 2.碰撞行为 UICollisionBehavior
+### 2.2 碰撞行为 UICollisionBehavior
 
-通过上面代码，我们为`orangeBall`添加了`UIGravityBehavior`，但让视图在重力行为作用下无限下滑没有意义。如果`orangeView`在撞到tar bar顶部后开始弹跳，最终停止会更有用途，就像真实的球跌落到地上。
+通过上面代码，我们为`orangeBall`添加了`UIGravityBehavior`，但让视图在重力行为作用下无限下滑没有意义。如果`orangeView`在撞到tar bar顶部后开始弹跳，最终停止会更有用途，就像生活中的球跌落到地上。
 
 `UICollisionBehavior`可以实现碰撞功能。使用`UICollisionBehavior`的步骤是初始化碰撞行为并制定碰撞边界，添加碰撞行为到`animator`。更新后代码如下：
 
@@ -251,7 +251,7 @@ UIKit Dynamics库的核心在于`UIDynamicAnimator`，其封装了底层iOS物�
 
 现在已经了解了`UIDynamicItemBehavior`的使用方法，你可以尝试一下其他属性。
 
-`UICollisionBehavior`方法提供了`UICollisionBehaviorDelegate`协议，该协议内有以下代理方法：
+`UICollisionBehavior`类遵守`UICollisionBehaviorDelegate`协议，该协议内有以下方法：
 
 - `collisionBehavior: beganContactForItem: withBoundaryIdentifier: atPoint: `动力项与边界碰撞开始时被调用。
 - `collisionBehavior: beganContactForItem: withItem: atPoint: `动力项与动力项之间碰撞开始时被调用。
@@ -260,7 +260,7 @@ UIKit Dynamics库的核心在于`UIDynamicAnimator`，其封装了底层iOS物�
 
 实际使用中，可以根据上面代理方法执行其他操作。
 
-#### 第二部分
+## 3. 重力行为、碰撞行为和推动行为具体应用
 
 通过第一部分的学习，我们已经基本了解了UIKit Dynamics的使用，但这个弹跳球在实际中没有太大用途。基于此，在第二部分将创建一个更有实用价值的示例。
 
@@ -373,9 +373,6 @@ UIKit Dynamics库的核心在于`UIDynamicAnimator`，其封装了底层iOS物�
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:reuseIdentifier forIndexPath:indexPath];
-    if (!cell) {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:reuseIdentifier];
-    }
     
     cell.textLabel.text = [NSString stringWithFormat:@"Option %li",indexPath.row + 1];
     cell.textLabel.textColor = [UIColor lightGrayColor];
@@ -514,13 +511,13 @@ static NSString * const reuseIdentifier = @"CellIdentifier";
 
 > 这篇文章将多次用到手势识别器(UIGestureRecognizer)，如果你还不熟悉，可以查看我的另一篇文章：[手势控制：点击、滑动、平移、捏合、旋转、长按、轻扫](https://github.com/pro648/tips/wiki/%E6%89%8B%E5%8A%BF%E6%8E%A7%E5%88%B6%EF%BC%9A%E7%82%B9%E5%87%BB%E3%80%81%E6%BB%91%E5%8A%A8%E3%80%81%E5%B9%B3%E7%A7%BB%E3%80%81%E6%8D%8F%E5%90%88%E3%80%81%E6%97%8B%E8%BD%AC%E3%80%81%E9%95%BF%E6%8C%89%E3%80%81%E8%BD%BB%E6%89%AB)
 
-#### 第三部分
+## 4. 附着行为`UIAttachmentBehavior`
 
 在这一部分，将添加`UIPushBehavior`、`UIAttachmentBehavior`和`UIDynamicItemBehavior`几种动力行为到`image`，随后拖动`image`产生如下效果：
 
 ![AppleLogo](images/Dynamics3UIPushBehavior.gif)
 
-##### 1.构建界面
+### 4.1 构建界面
 
 下载[图片](https://github.com/pro648/BasicDemos-iOS/blob/master/UIKitDynamics/UIKitDynamics/Assets.xcassets/AppleLogo.imageset/AppleLogo.jpg)并添加到*Assets.xcassets*。进入到`ThirdViewController.m`，添加以下声明。
 
@@ -632,7 +629,7 @@ Touch ended position: {144, 288.66665649414062}
 Location in image ended is {57, 163.33332316080728}
 ```
 
-##### 2.添加`UIDynamicAnimator`和`UIAttachmentBehavior`
+### 4.2 添加`UIDynamicAnimator`和`UIAttachmentBehavior`
 
 现在要做的就是通过使用`UIAttachmentBehavior`让`imageView`随手指移动。在此之前，先将`imageView`的frame保存到属性中。更新后`viewDidLoad`方法如下：
 
@@ -743,7 +740,7 @@ Location in image ended is {57, 163.33332316080728}
 
 ![AttachmentBack](images/Dynamics3AttachmentBack.gif)
 
-##### 3.添加`UIPushBehavior` 
+### 4.3 添加`UIPushBehavior` 
 
 在这一部分，需要在停止拖动时分离`imageView`，并施加冲量，以便在释放时可以继续其轨迹。
 
@@ -822,7 +819,7 @@ static CGFloat const ThrowingVelocityPadding = 15;
 
 ![push](images/Dynamics3UIPushBehavior.gif)
 
-#### 第四部分
+## 5. 吸附行为`UISanpBehavior`
 
 使用`UISnapBehavior`可以把视图吸附到一个新位置，视图移动的过程就像受弹簧拉力而动。在这一部分，我们将通过点击屏幕将视图吸附到点击处。
 
@@ -838,7 +835,7 @@ static CGFloat const ThrowingVelocityPadding = 15;
 @end
 ```
 
-初始化`purpleView`和`animator`，并设置`purpleView`背景颜色为`purpleView`。
+初始化`purpleView`和`animator`，并设置`purpleView`背景颜色为`purpleColor`。
 
 ```
 - (UIView *)purpleView {
@@ -901,11 +898,11 @@ static CGFloat const ThrowingVelocityPadding = 15;
 
 ![snapBehavior](images/Dynamics4UISnapBehavior.gif)
 
-#### 第五部分
+## 6. 场行为`UIFieldBehavior`
 
-`UIFieldBehavior`将基于场的物理学应用于动力项对象，场行为定义了可以应用诸如重力(gravity)、磁力(magnetism)、阻力(drag)、速度(velocity)、湍流(turbulence)等力的区域。使用`UIFieldBehavior`时，要先创建所需场行为，之后配置场强度`strength`属性和其他所需属性。
+`UIFieldBehavior`将基于场的物理学应用于动力项对象，场行为定义了可以应用诸如重力(gravity)、磁力(magnetism)、阻力(drag)、速度(velocity)、湍流(turbulence)等力的区域。使用`UIFieldBehavior`时，要先创建所需场行为，之后配置场强度（strength）属性和其他所需属性。
 
-创建`UIFieldBehavior`后，使用`addItem: `方法将该场行为与动力项关联起来。对于很多场行为，你还必须为动力项配置`UIDynamicItemBehavior`属性，以便让场可以对其施加作用，如`density`属性。最后将配置好的`UIFieldBehavior`添加到`UIDynamicAnimator`以便在用户界面执行动画。
+创建`UIFieldBehavior`后，使用`addItem: `方法将该场行为与动力项关联起来。对于很多场行为，你还必须为动力项配置`UIDynamicItemBehavior`属性以便让场可以对其施加作用，如`density`属性。最后将配置好的`UIFieldBehavior`添加到`UIDynamicAnimator`以便在用户界面执行动画。
 
 场行为的`position`属性用于定义场行为在用户界面中的位置，场行为的`region`属性定义了场行为作用的区域。`region`区域以`position`为中心，`region`可以是圆形或长方形，也可以用不同方式组建区域复杂的`region`。
 
@@ -1031,11 +1028,11 @@ static CGFloat const ThrowingVelocityPadding = 15;
 
 你可以添加其他场行为到`blueView`，查看各种场行为的效果。
 
-#### 总结
+## 总结
 
-UIKit Dynamics是一个非常有用的库，利用系统提供的各种动力行为并设置适当的属性，可以为UI添加很多逼真动画。使用物理引擎是要耗费一定CPU资源的，特别是在碰撞检测时。使用中可以组合使用多种动力行为，但不要让彼此冲突。UIKit Dynamics可以结合其他动画使用，为应用创建更复杂的UI动画。
+UIKit Dynamics是一个非常有用的库，利用系统提供的各种动力行为并设置适当的属性，可以为UI添加很多逼真动画。使用物理引擎是要耗费一定CPU资源的，特别是在碰撞检测时。使用中可以组合使用多种动力行为，但不要让彼此冲突。UIKit Dynamics可以与他动画结合使用，以创建更复杂的UI动画。
 
-Demo名称:UIKitDynamics  
+Demo名称：UIKitDynamics  
 源码地址：<https://github.com/pro648/BasicDemos-iOS>
 
 参考资料：
@@ -1047,7 +1044,5 @@ Demo名称:UIKitDynamics
 5. [Add Snap Behaviour Tutorial in iOS8 with Swift](https://www.ioscreator.com/tutorials/add-snap-behaviour-tutorial-ios8-swift)
 6. [Dynamic animations: UIFieldBehavior](https://www.invasivecode.com/weblog/dynamic-animation-uifieldbehavior?doing_wp_cron=1498382078.5607669353485107421875)
 
-
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
 
 
