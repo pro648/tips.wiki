@@ -1,10 +1,10 @@
 
 
-#### alpha
+## 1. alpha
 
-##### 1.alpha基本介绍
+### 1.1 alpha基本介绍
 
-`alpha`属性值为浮点类型，范围是`0.0`至`1.0`：`0.0`代表完全透明，`1.0`代表完全不透明。
+`alpha`属性值为浮点类型，范围是`0.0`至`1.0`，`0.0`代表完全透明，`1.0`代表完全不透明。
 
 下图显示了大矩形`alpha`值分别为1.0、0.75、0.5、0.1、0.0时的情况：
 
@@ -32,7 +32,7 @@
 
 在上面的代码中，我们首先添加一个`UIView`对象`aView`到视图控制器的上半部分，然后在`aView`中添加`UITextView`对象`textView`。设置`aView`背景颜色为白色，`textView`背景颜色为红色，并设置`textView`的`alpha`值为`0.25`。在运行结果中我们可以看到`alpha`不仅影响视图的backgroundColor，也会影响视图上的文字。
 
-##### 2.改变父视图alpha的值，子视图alpha值不会改变。
+### 1.2 改变父视图alpha的值，子视图alpha值不会改变。
 
 
 ```
@@ -57,7 +57,7 @@ textView alpha is:1.000000
 
 可以看到改变`aView`的`alpha`值，子视图`textView`的`alpha`值不会改变。
 
-##### 3.改变父视图alpha的值，子视图alpha值虽然不会改变，但视图绘制效果是由该视图及其父视图`alpha`值的乘积决定。
+### 1.3 改变父视图alpha的值，子视图alpha值虽然不会改变，但视图绘制效果是由该视图及其父视图`alpha`值的乘积决定。
 
 更新代码如下：
 
@@ -90,7 +90,7 @@ aView alpha is:0.500000
 textView alpha is:0.500000
 ```
 
-##### 4.如果只想设定视图背景颜色的alpha值而不影响其他视图的显示效果，可以使用`colorWithRed: green: blue: alpha: `方法定义一个有着特定alpha值的颜色来作为视图的背景颜色。
+### 1.4 如果只想设定视图背景颜色的alpha值而不影响其他视图的显示效果，可以使用`colorWithRed: green: blue: alpha: `方法定义一个有着特定alpha值的颜色来作为视图的背景颜色。
 
 
 ```
@@ -118,7 +118,7 @@ aView alpha is:1.000000
 textView alpha is:1.000000
 ```
 
-##### 5.当`alpha`为零时，视图将完全不可见，且不能响应触摸事件。
+### 1.5 当`alpha`为零时，视图将完全不可见，且不能响应触摸事件。
 
 更新代码如下：
 
@@ -156,9 +156,9 @@ textView alpha is:1.000000
 
 > 另外，改变`alpha`值的过程也可以使用动画。
 
-#### clearColor
+## 2. clearColor
 
-`backgroundColor`是出现在`UIView`背面颜色的特殊色调，`clearColor`表示无背景颜色，和`nil`效果一致，但是`clearColor`的视图可以响应event。
+`backgroundColor`是出现在`UIView`背面颜色的特殊色调，`clearColor`的grayscale和alpha值都是`0.0`，即没有背景颜色，像玻璃一样可以透过当前视图显示下面视图。
 
 ```
 - (void)viewDidLoad {
@@ -172,7 +172,7 @@ textView alpha is:1.000000
     
     aView.backgroundColor = [UIColor redColor];
     textView.backgroundColor = [UIColor clearColor];
-//    textView.backgroundColor = nil;	// 与上面一行效果一致
+//    textView.backgroundColor = nil;	// 即不设置背景颜色。
     [textView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(handleTapGesture:)]];
     
     NSLog(@"aView alpha is:%f",aView.alpha);
@@ -190,7 +190,9 @@ textView alpha is:1.000000
 
 设置为`clearColor`的`textView`没有颜色，直接透过显示后面`aView`视图的颜色，所以`clearColor`就像一层玻璃。另外`clearColor`视图上的文字是可见的。点击`textView`上文本区域，控制台会输出*Single Tap*，说明视图会响应触摸事件。
 
-#### opaque
+`backgroundColor`默认值是`nil`，这时视图也是透明的背景颜色，但其与`clearColor`不同。`textView`背景色为`nil`时，使用`NSLog(@"%@",textView.backgroundColor)`输出，控制台输出为（null）；`textView`背景色为`clearColor`时，使用`NSLog(@"%@",textView.backgroundColor)`输出，控制台输出为*UIExtendedGrayColorSpace 0 0*。
+
+## 3. opaque
 
 `opaque`不透明的，该属性是BOOL类型，用于确定视图是否不透明。
 
@@ -200,9 +202,9 @@ textView alpha is:1.000000
 
 只需要为`UIView`的子类在使用`drawRect: `方法时设定`opaque`属性，`opaque`对系统提供的类(如:UIButton、UILabel、UITableViewCell等)没有效果。
 
-#### hidden
+## 4. hidden
 
-`hidden`属性是BOOL类型，用于确定视图是否隐藏。设置视图`hidden`属性为`YES`隐藏视图，设置为`NO`显示视图。
+`hidden`属性是BOOL类型，用于确定视图是否隐藏。设置为`YES`时，隐藏视图；设置为`NO`时，显示视图。
 
 被设置为隐藏的视图，会从窗口中消失，不能接收输入事件。但它仍然存在于视图层级中，并像往常一样参与自动布局调整。如果被隐藏的视图有子视图，其子视图也会一起隐藏。
 
@@ -212,8 +214,6 @@ textView alpha is:1.000000
 
 > `alpha`值为`0`、`hidden`属性为`YES`都可以隐藏视图，其不同之处在于：使用`alpha`隐藏视图其过程可以是动画的，而使用`hidden`属性则不可以。
 
-
-
 参考资料：
 
 1. [UIView alpha vs. UIColor alpha](https://stackoverflow.com/questions/20423390/uiview-alpha-vs-uicolor-alpha)
@@ -221,7 +221,3 @@ textView alpha is:1.000000
 3. [opaque](https://developer.apple.com/documentation/uikit/uiview/1622622-opaque)
 4. [alpha](https://developer.apple.com/documentation/uikit/uiview/1622417-alpha?language=objc)
 5. [hidden](https://developer.apple.com/documentation/uikit/uiview/1622585-hidden?language=objc)
-
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
-
-
