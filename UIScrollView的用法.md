@@ -9,9 +9,9 @@
 
 `UIScrollView`不包含任何视图用以显示其内容，只能滚动其子视图。另外，`UITableView`、`UICollectionView`和`UITextView`均继承自`UIScrollView`。
 
-这篇文章将完全使用代码来学习`UIScrollView`，使用*Interface Builder*添加滚动视图和添加其他视图没有区别，这里不再介绍。
+这篇文章将使用纯代码来学习`UIScrollView`，使用*Interface Builder*添加滚动视图和添加其他视图没有区别，这里不再介绍。
 
-#### `UIScrollView`初体验
+## 1. `UIScrollView`初体验
 
 `UIScrollView`创建后需要添加到其他视图控制器或视图层级中，要使用滚动视图，必须配置以下两项：
 
@@ -20,7 +20,7 @@
 
 其他属性均是可选实现，如：`scrollsToTop`、`pagingEnabled`、`bounces`、`refreshControl`等。
 
-> 自iOS10开始，`UIScrollView`增加了`refreshControl`属性，用于把配置好的`UIRefreshControl`赋值给该属性，这样`UIScrollView`就有了下拉刷新功能。在次之前，只能在`UITableViewController`中使用系统提供的下拉刷新功能，想了解具体使用方法可以查看我的另一篇文章：[在UIScrollView、UICollectionView和UITableView中添加UIRefreshControl实现下拉刷新](https://github.com/pro648/tips/wiki/%E5%9C%A8UIScrollView%E3%80%81UICollectionView%E5%92%8CUITableView%E4%B8%AD%E6%B7%BB%E5%8A%A0UIRefreshControl%E5%AE%9E%E7%8E%B0%E4%B8%8B%E6%8B%89%E5%88%B7%E6%96%B0)
+> 自iOS10开始，`UIScrollView`增加了`refreshControl`属性，用于把配置好的`UIRefreshControl`赋值给该属性，这样`UIScrollView`就有了下拉刷新功能。在此之前，只能在`UITableViewController`中使用系统提供的下拉刷新功能，想了解具体使用方法可以查看我的另一篇文章：[在UIScrollView、UICollectionView和UITableView中添加UIRefreshControl实现下拉刷新](https://github.com/pro648/tips/wiki/%E5%9C%A8UIScrollView%E3%80%81UICollectionView%E5%92%8CUITableView%E4%B8%AD%E6%B7%BB%E5%8A%A0UIRefreshControl%E5%AE%9E%E7%8E%B0%E4%B8%8B%E6%8B%89%E5%88%B7%E6%96%B0)
 
 打开Xcode，创建新的工程。选取iOS一栏下*Application*中的*Single View Application*模板，点击*Next*。在*Product Name*中填写*ScrollView*，点击*Next*选择文件位置，点击*Create*创建工程。
 
@@ -101,7 +101,7 @@
 
 ![contentOffset](images/ScrollViewcontentOffset.png)
 
-#### 缩放
+## 2. 缩放
 
 我们添加了一个`UIScrollView`，使用户可以浏览超出屏幕大小的内容视图。如果用户可以放大和缩小视图，将会更加实用。
 
@@ -144,8 +144,7 @@
 
 当我们把图片缩小到最小时（此时，`zoomScale`为`0.1`），会产生一个很小的图像，并在屏幕上产生大量的空白，如下图。
 
-![protrait](images/ScrollViewProtrait.png)
-![landscape](images/ScrollViewLandscape.png)
+![zooming](images/ScrollViewzooming.png)
 
 我们想要让图像在完整显示的前提下，尽可能多的填充`scrollView`，即`imageView`使用`UIViewContentModeScaleAspectFit`效果。为此，我们将使用滚动视图和图像视图大小的比例来计算最小比例因子(scale factor)。
 
@@ -207,8 +206,7 @@
 
 运行app，当缩小`imageView`时，`imageView`会尽可能占用屏幕上空间，同时可以看到完整的图像视图。
 
-![aspectFitPortrait](images/ScrollViewaspectFitPortrait.png)
-![aspectFitLandscape](images/ScrollViewaspectFitLandscape.png)
+![aspectFitPortrait](images/ScrollViewaspectFit.png)
 
 从上面图像可以看到，图像位于屏幕的左上角，我们希望图像位于屏幕的中心。在代理方法`scrollViewDidZoom: `中添加以下代码：
 
@@ -225,14 +223,13 @@
 
 运行demo，在缩小视图至最小时，视图应当位于屏幕的中心。
 
-![UIEdgeInsets](images/ScrollViewUIEdgeInsetsPortrait.png)
-![UIEdgeInsets](images/ScrollViewUIEdgeInsetsLandscape.png)
+![UIEdgeInsets](images/ScrollViewUIEdgeInsets.png)
 
-在获取视图的宽、高时应当使用`CGRectGetWidth()`和`CGRectGetHeight()`方法，避免使用`self.view.bounds.width`直接从`CGRect`中读取、操作数据。这是因为`CGRect`数据结构中的宽、高有可能是负数值。比如A矩形`CGRectMake(0, 0, 100, 100)`与b矩形`CGRectMake(100, 100, -100, -100)`位置、尺寸完全一致。宽、高中正数值表示向右、向下方向，负数值表示向左、向上方向。通过调用`CGRectGetWidth`和`CGRectGetHeight`方法可以获得width、height的正数值。
+在获取视图的宽、高时应当使用`CGRectGetWidth()`和`CGRectGetHeight()`方法，避免使用`self.view.bounds.width`直接从`CGRect`中读取、操作数据。这是因为`CGRect`数据结构中的宽、高有可能是负数值。比如A矩形`CGRectMake(0, 0, 100, 100)`与b矩形`CGRectMake(100, 100, -100, -100)`位置、尺寸完全一致。宽、高中正数值表示向右、向下方向，负数值表示向左、向上方向。通过调用`CGRectGetWidth`和`CGRectGetHeight`方法获得width、height为正数值。
 
 > 滚动视图默认支持了`UIPanGestureRecognizer`和`UIPinchGestureRecognizer`。想要了解更多手势使用，查看我的另一篇文章：[手势控制：点击、滑动、平移、捏合、旋转、长按、轻扫](https://github.com/pro648/tips/wiki/%E6%89%8B%E5%8A%BF%E6%8E%A7%E5%88%B6%EF%BC%9A%E7%82%B9%E5%87%BB%E3%80%81%E6%BB%91%E5%8A%A8%E3%80%81%E5%B9%B3%E7%A7%BB%E3%80%81%E6%8D%8F%E5%90%88%E3%80%81%E6%97%8B%E8%BD%AC%E3%80%81%E9%95%BF%E6%8C%89%E3%80%81%E8%BD%BB%E6%89%AB)
 
-#### 捏合手势
+## 3. 捏合手势
 
 添加几行代码就可以让`UIScrollView`支持捏合手势。在*iOS Human Interface Guidlines*中建议双击放大或缩小视图，但这一约定默认了视图只有一个缩放等级，如在相册应用中双击把图片放大至最大，再次双击把图片缩小至最小。或者双击会将视图放大至最大，一旦放大到最大后再次双击，视图将缩小至全屏。但也有一些应用在使用双击放大这一功能时会有特殊需求，例如地图应用。地图应用需要双击放大视图，再次双击继续放大视图。为了缩小视图，需要两个手指在屏幕上滑动，当手指靠近时视图缩小。
 
@@ -319,15 +316,19 @@
 4. 点击位置x坐标减去1/2要显示`imageView`宽(即zoomRect的宽），可以得到`zoomRect`原点x坐标。y坐标取得过程类似。
 5. 使用`zoomRect: animated: `方法把要显示的`imageView`上`zoomRect`区域发送给`scrollView`。这里的`zoomRect`一定是`imageView`坐标系统上的区域。
 
+> `zoomToRect:animated:`的rect参数必须为`viewForZoomingInScrollView:`方法返回视图的坐标系统，如果rect大小与content view大小不同，会自动调整`zoomScale`。
+>
+> `scrollRectToVisible:animated:`的rect参数使用scroll view坐标系统。如果rect视图已经显示在当前屏幕，则该方法什么也不做。
+
 运行demo，点击不同位置，查看放大效果。
 
 ![zoomRect:](images/ScrollViewzoomRect.gif)
 
-#### 翻页浏览
+## 4. 翻页浏览
 
-`UIScrollView`支持分页模式，该模式在用户滑动一次手指时移动单个屏幕内所有内容。该模式一般用在电子书或引导页中。
+`UIScrollView`支持分页模式。在该模式下，用户每滑动一次手指，移动单个屏幕内所有内容。该模式一般用在电子书或引导页中。
 
-除了像上面那样配置滚动视图，还需要把`pagingEnabled`属性设置为BOOl类型。该属性用于指定滚动视图是否开启分页。`contentSize`属性中的高为滚动视图的高，宽为滚动视图的宽乘页数。另外，一般滚动视图的滚动条会被禁用，如果想要显示进度，可以使用`UIPageControl`。下图显示了开启分页模式的滚动视图滑动过程。
+除了像上面那样配置滚动视图，还需要把BOOL类型的`pagingEnabled`属性设置为`YES`。该属性用于指定滚动视图是否开启分页。`contentSize`属性中的高为滚动视图的高，宽为滚动视图的宽乘页数。另外，一般滚动视图的滚动条会被禁用，如果想要显示进度，可以使用`UIPageControl`。下图显示了开启分页模式的滚动视图滑动过程。
 
 ![PageMode](images/ScrollViewpageModeScroll.jpg)
 
@@ -337,7 +338,7 @@
 
 ![page](images/ScrollViewPagingEnabled.gif)
 
-开始之前先添加这一部分所需五张图片，可以通过文章[底部](#bottom)的网址下载源码获取。
+开始之前先添加这一部分所需五张图片，可以通过文章底部的网址下载源码获取。
 
 进入`PageViewController.m`，添加以下声明。
 
@@ -429,7 +430,7 @@
 ```
 - (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
     CGFloat pageWidth = CGRectGetWidth(self.scrollView.frame);
-    NSUInteger page = floor(scrollView.contentOffset.x - pageWidth/2)/pageWidth + 1;
+    NSUInteger page = floor((scrollView.contentOffset.x - pageWidth/2)/pageWidth) + 1;
     self.pageControl.currentPage = page;
 }
 ```
@@ -497,7 +498,7 @@
 
 在上面的视图中，内容视图上内容很少，我们可以在一个视图上（即滚动视图的`contentSize`)一次绘制所有内容。这样很简单，但在处理内容视图上有很多内容(如电子书有成千上万页)，或内容视图的绘制非常耗费时间时，就会变得非常低效。这时你需要使用多个视图，每个视图只显示一页内容。如一个视图显示当前页内容，一个视图显示上一页内容，另一个视图显示下一页内容，当用户滑动视图时，循环使用这些视图。这里不再详细说明，想要详细了解可以[点击这里](https://developer.apple.com/library/content/samplecode/PageControl/Introduction/Intro.html#//apple_ref/doc/uid/DTS40007795)查看。
 
-#### 嵌套滚动视图
+## 5. 嵌套滚动视图
 
 为提供更丰富的使用体验，可以在应用中嵌套使用`UIScrollView`。
 
@@ -506,8 +507,6 @@
 ![Nested](images/ScrollViewNestedScrollViews.jpg)
 
 嵌套类滚动视图的一个应用示例是股票类应用程序。在使用嵌套滚动视图时，我们不需要做任何额外操作，系统默认支持该功能。
-
-<a id="bottom">
 
 Demo名称:ScrollView  
 源码地址：<https://github.com/pro648/BasicDemos-iOS>
@@ -519,5 +518,4 @@ Demo名称:ScrollView
 3. [PageControl](https://developer.apple.com/library/content/samplecode/PageControl/Introduction/Intro.html#//apple_ref/doc/uid/DTS40007795)
 4. [CGGeometry](https://developer.apple.com/documentation/coregraphics/cggeometry?language=objc)
 
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
 
