@@ -2,7 +2,7 @@
 
 iOS中的文件系统格式为HFS Plus，macOS中的主要格式也是HFS Plus。由于文件数量可以轻易达到数百万，所以文件系统使用目录（directory）建立了一个分层组织。尽管iOS和macOS的基本目录结构类似，但系统在组织应用程序和用户数据的方式上有所不同。在这篇文章中我们只介绍iOS文件系统。
 
-### iOS文件系统的基本介绍
+## 1. iOS文件系统的基本介绍
 
 为了安全起见，iOS系统把每个app及其数据都放在各自的沙盒（sandbox）里面，每个app只能访问自己沙盒目录内的文件和数据等。在安装新的app时，安装程序会在沙箱目录中为app创建多个容器目录，每一个容器目录都有特定的用途。如下图所示：
 
@@ -16,12 +16,12 @@ iOS中的文件系统格式为HFS Plus，macOS中的主要格式也是HFS Plus�
 
 下面表格里列出了一些重要的子目录，并描述了其预期用途。此外，还说明了每个子目录的其他访问限制，并指出了目录内容是否由iTunes和iCloud进行备份。
 
-|目录|介绍|
-|----|---|
-|MyApp.app|这是应用程序的资源包。捆绑（Bundle）是一个目录（也可能是一个文件），它允许相关资源（如可执行代码、本地化资源、图片等）被组合在一起，在某些情况下可以当作一个单独文件看待。 <br> <br> 你不能向此目录写入文件。为防止篡改，在安装时会对捆绑包目录签名，向此文件写入内容会更改签名，导致app无法启动。但是，你可以读取该捆绑包内资源。 <br> <br> iTunes和iCloud不会备份该目录的内容。|
-|`Documents` (`NSDocumentDirectory`) |此目录用来存储用户生成的内容。用户可以通过文件共享接触到该目录的内容，所以该目录应该只包含你希望向用户公开的内容。 <br> <br> iTunes和iCloud会备份该目录的内容。|
-|`Library` (`NSLibraryDirectory`) |该顶级目录用于储存非用户数据文件，一般将文件放在几个标准子目录中。iOS应用一般使用该目录的`Application Support`、`Preferences`、`Caches`子目录，你也可以自定义子目录。 <br> <br> iTunes和iCloud会备份除`Caches`目录外其他目录的内容。|
-|`tmp` (`NSTemporaryDirectory()` ) |使用此目录用来存储不需要在应用程序启动之间保存的临时文件，app应该在不需要这些文件时，主动删除这些文件。在app没有运行时，系统可能清空该目录的内容。 <br> <br> iTunes和iCloud不会备份该目录的内容。|
+| 目录                                  | 介绍                                       |
+| ----------------------------------- | ---------------------------------------- |
+| MyApp.app                           | 这是应用程序的资源包。捆绑（Bundle）是一个目录（也可能是一个文件），它允许相关资源（如可执行代码、本地化资源、图片等）被组合在一起，在某些情况下可以当作一个单独文件看待。 <br> <br> 你不能向此目录写入文件。为防止篡改，在安装时会对捆绑包目录签名，向此文件写入内容会更改签名，导致app无法启动。但是，你可以读取该捆绑包内资源。 <br> <br> iTunes和iCloud不会备份该目录的内容。 |
+| `Documents` (`NSDocumentDirectory`) | 此目录用来存储用户生成的内容。用户可以通过文件共享接触到该目录的内容，所以该目录应该只包含你希望向用户公开的内容。 <br> <br> iTunes和iCloud会备份该目录的内容。 |
+| `Library` (`NSLibraryDirectory`)    | 该顶级目录用于储存非用户数据文件，一般将文件放在几个标准子目录中。iOS应用一般使用该目录的`Application Support`、`Preferences`、`Caches`子目录，你也可以自定义子目录。 <br> <br> iTunes和iCloud会备份除`Caches`目录外其他目录的内容。 |
+| `tmp` (`NSTemporaryDirectory()` )   | 使用此目录用来存储不需要在应用程序启动之间保存的临时文件，app应该在不需要这些文件时，主动删除这些文件。在app没有运行时，系统可能清空该目录的内容。 <br> <br> iTunes和iCloud不会备份该目录的内容。 |
 
 为了更好组织文件系统的层级，你可以在`Documents`、`Library`、`tmp`目录内创建目录。
 
@@ -94,7 +94,7 @@ tmpB /Users/ad/Library/Developer/CoreSimulator/Devices/B839573B-A8AD-490A-9B62-0
 > 在程序中，为避免使用硬编码的路径名，应尽可能地使用方法和函数来获取当前目录路径名、用户主目录及临时文件目录。
 
 
-### 文件应该放在哪些目录中？
+## 2. 文件应该放在哪些目录中？
 
 app存储大文件到iTunes和iCloud会减慢备份进程，这些应用也会消耗用户大量备份空间，这会导致用户删除你的app，或禁用该app的备份数据到iCloud功能。为减少同步和备份进程占用太长时间，文件存储要放在合适位置。因此，应该按照以下准则选择文件位置：
 
@@ -108,9 +108,9 @@ app存储大文件到iTunes和iCloud会减慢备份进程，这些应用也会�
 
 5. 把数据缓存文件放在`Library/Caches/`目录： <br> 数据缓存文件保存时间比临时数据长，但没有`Application Support`持久。一般来说，没有缓存数据程序也可以正常运行，但有了缓存数据可以提高性能。缓存数据包括但不限于数据库缓存文件、可下载文件等。系统可能会删除`Caches/`目录的内容以释放磁盘空间，因此，你的app必须能够根据需要重新创建或下载这些文件。
 
-### 管理文件和目录：NSFileManager
+## 3. 管理文件和目录：NSFileManager
 
-#### 1.相对路径与绝对路径
+### 3.1 相对路径与绝对路径
 
 路径既可以是相对路径，也可以是绝对路径。相对路径就是相对于当前所在目录的路径名，绝对路径也称完整路径。
 
@@ -124,7 +124,7 @@ app存储大文件到iTunes和iCloud会减慢备份进程，这些应用也会�
 相对路径：github/pro648.txt （当前目录为desktop)  
 相对路径：pro648.txt （当前目录为github)
 
-#### 2.路径的类型
+### 3.2 路径的类型
 
 指定文件或目录的首选方法是使用`NSURL`类，虽然`NSString`类有许多与路径创建相关的方法，但`NSURL`类在定位目录和文件上更为强大。对于同时使用网络资源的app，使用`NSURL`类可以同时管理本地文件系统和网络服务器上项目。
 
@@ -144,7 +144,7 @@ File Reference URL：file:///.file/id=16777220.17054390/
 
 > 尽管在app运行时，使用*File Reference URL*是安全的，但不能把*File Reference URL*保存下来重复使用，因为系统重启时*File Reference URL*可能改变。如果想要保存下来以便在app下次启动后使用，可以使用`bookmarkDataWithOptions: includingResourceValuesForKeys: relativeToURL: error: `方法创建一个书签。
 
-#### 3.路径的转换
+### 3.3 路径的转换
 
 使用`path`属性可以把`NSURL`类型路径转换为`NSString`类型路径。也可以使用`NSURL`的`fileURLWithPath: `方法将`NSString`类型路径转换为`NSURL`类型路径。
 
@@ -182,11 +182,11 @@ libraryPath:/Users/ad/Library/Developer/CoreSimulator/Devices/B839573B-A8AD-490A
 libraryPath convert to url:file:///Users/ad/Library/Developer/CoreSimulator/Devices/B839573B-A8AD-490A-9B62-0A75813758BA/data/Containers/Data/Application/F5811251-323E-4D61-A09E-833C8F8A2CA1/Library/
 ```
 
-#### 4.对文件或目录执行基本操作
+### 3.4 对文件或目录执行基本操作
 
 Foundation框架允许利用文件系统对文件或目录执行基本操作，这些基本操作是由`NSFileManager`类提供的，这个类的方法具有如下功能：
 
-- 创建一个新文件。
+- 创建新文件。
 - 从现有文件读取数据。
 - 将数据写入文件。
 - 重命名文件。
@@ -198,7 +198,7 @@ Foundation框架允许利用文件系统对文件或目录执行基本操作，�
 
 上面的多数方法也可以对目录进行操作。例如，创建目录、读取目录的内容、删除目录等。
 
-##### 4.1 创建目录
+#### 3.4.1 创建目录
 
 当需要在标准目录中定位文件时，首先使用系统框架定位到该目录，之后使用刚生成的URL构建文件路径。
 
@@ -208,7 +208,7 @@ Foundation框架包括多种用于定位到标准目录的方法：
 - `NSSearchPathForDirectoriesInDomains()`函数与`URLsForDirectory: inDomains: `方法类似，不同之处在于返回的路径为`NSString`类型。
 - `NSHomeDirectory()`函数返回用户或app的主目录。当app在沙盒内时，主目录指向应用程序的沙盒；否则，主目录指向用户文件系统的主目录。另外，还有一些其他类似方法，可以查看文章[开始](#function)部分的示例代码。
 
-下面代码使用`NSFileManager`类的方法在`Library/Application Support`目录内创建自定义目录。因为这个方法每次都会接触到文件系统，该操作会耗费时间。如果需要多次用到该目录，你应该保存返回的URL，而非每次需要时调用该方法。
+下面代码使用`NSFileManager`类的方法在`Library/Application Support`目录内创建自定义目录。因为这个方法每次都会接触到文件系统，会非常耗费时间。如果需要多次用到该目录，你应该保存返回的URL，而非每次需要时调用该方法。
 
 ```
 - (NSURL *)applicationDirectory {
@@ -259,7 +259,7 @@ Foundation框架包括多种用于定位到标准目录的方法：
 }
 ```
 
-##### 4.2 复制、移动、删除文件和目录
+#### 3.4.2 复制、移动、删除文件和目录
 
 - 使用`NSFileManager`的`copyItemAtURL: toURL: error: `和`copyItemAtPath: toPath: error: `方法可以复制文件或目录。
 - 使用`moveItemAtURL: toURL: error: `和`moveItemAtPath: toPath: error: `方法移动文件或目录。
@@ -269,7 +269,7 @@ Foundation框架包括多种用于定位到标准目录的方法：
 
 移动和复制操作可能会耗费很长时间，`NSFileManager`类同步执行这些操作。因此，建议在并发调度队列执行任何此类操作，不要在主线程上执行。
 
-下面的代码展示了如何使用异步复制文件，要复制文件位于`Library/Application Support/bundleID/Data`目录，`bundleID`为app的真实`bundleIdentifier`，复制后的为备份文件，位于`Library/Application Support/bundleID/Data.backup`目录。如果第一次复制操作失败，该方法检查是否已经存在一个备份文件。如果存在，删除备份文件。最后再次尝试复制，如果再次失败，报告错误。
+下面的代码展示了如何使用异步复制文件，要复制的文件位于`Library/Application Support/bundleID/Data`目录，`bundleID`为app的真实`bundleIdentifier`，复制后的为备份文件，位于`Library/Application Support/bundleID/Data.backup`目录。如果第一次复制操作失败，该方法检查是否已经存在一个备份文件。如果存在，删除备份文件。最后再次尝试复制，如果再次失败，报告错误。
 
 首先更新`viewDidLoad`，将`applicationDirectory`方法创建的路径作为参数传递给新创建`backupMyApplicationDataWithURL: `方法。
 
@@ -322,15 +322,15 @@ Foundation框架包括多种用于定位到标准目录的方法：
 
 这一部分代码很简单，只说一下上面的注释3，这里没有使用共享文件管理器，而是使用`init`初始化的文件管理器，可以和代理方法关联起来，用以接收操作文件的状态通知，方便稍后自定义处理文件。记得遵守`NSFileManagerDelegate`协议。
 
-##### 4.3 枚举目录
+#### 3.4.3 枚举目录
 
 可以通过枚举该目录获得该目录内容。在枚举目录时，Cocoa支持一次枚举一个文件，或一次枚举整个目录。不管选择何种枚举方式，枚举都会触及大量文件和子目录，会耗费内存和时间，所以枚举目录要谨慎。
 
 ###### 每次枚举一个文件：
 
-如果找到特定文件就可以停止枚举，这时推荐使用一次枚举一个文件的方法。逐个文件枚举使用`NSDirectoryEnumerator`类，该类定义了检索项目的方法，`NSDirectoryEnumerator`类是一个抽象类，所以，不直接创建它的实例。使用`NSFileManager`类的`enumeratorAuURL: includePropertiesForKeys: options: errorHandler: `或`enumeratorAtPath: `方法来获取用于枚举的实例。
+如果找到特定文件就可以停止枚举，这时推荐使用一次枚举一个文件的方法。逐个文件枚举使用`NSDirectoryEnumerator`类，该类定义了检索项目的方法，`NSDirectoryEnumerator`类是一个抽象类，所以，不直接创建它的实例。使用`NSFileManager`类的`enumeratorAtURL: includePropertiesForKeys: options: errorHandler: `或`enumeratorAtPath: `方法来获取用于枚举的实例。
 
-下面代码展示了如何使用`enumeratorAuURL: includePropertiesForKeys: options: errorHandler: `方法枚举出`bundleIDDir`目录内所有可见子目录。`keys`数组告诉枚举器为每个项目预取、缓存的文件属性信息。枚举时需要接触磁盘，此时缓存此类信息等到再次需要此类信息时就不再需要接触磁盘，可以提高效率。`options: `参数指定枚举不应列出文件包和隐藏文件的内容。`errorHandler: `是返回BOOL值的块，当发生错误时，如果块返回`YES`，则枚举继续进行；当发生错误时，如果块返回`NO`，则停止枚举。
+下面代码展示了如何使用`enumeratorAtURL: includePropertiesForKeys: options: errorHandler: `方法枚举出`bundleIDDir`目录内所有可见子目录。`keys`数组告诉枚举器为每个项目预取、缓存的文件属性信息。枚举时需要接触磁盘，此时缓存此类信息等到再次需要此类信息时就不再需要接触磁盘，可以提高效率。`options: `参数指定枚举不应列出文件包和隐藏文件的内容。`errorHandler: `是返回BOOL值的块，当发生错误时，如果块返回`YES`，则枚举继续进行；当发生错误时，如果块返回`NO`，则停止枚举。
 
 <a id = "method">
 
@@ -460,7 +460,7 @@ Directory at Data
 }
 ```
 
-### 关于性能
+## 4. 关于性能
 
 如果你的app使用大量文件，则进行相关文件操作的代码性能非常重要。相对于其他类型操作，访问磁盘上的文件是最慢的操作之一。根据文件大小和数量，从磁盘读取文件可能需要几毫秒至几分钟时间。因此，应该确保代码尽可能的高效。
 
@@ -469,7 +469,7 @@ Directory at Data
 - 优先选用具有块（block)的方法。在实践中，在块中使用少量代码就可以完成大量工作，因为它不需要你定义和管理用于传输数据的上下文数据结构。还可以在GCD队列中进行调度来执行块，这也可以进一步提高性能。如果你对块不了解，可以查看我的另一篇文章：[Block的用法](https://github.com/pro648/tips/wiki/Block%E7%9A%84%E7%94%A8%E6%B3%95)。
 - 重用路径对象。如果已经为文件创建了路径，则以后使用该路径时，重复使用之前创建的路径，不应再次创建。重用这些路径可以节省时间，并最大限度减少应用程序与文件系统的交互。
 
-Demo名称:FileManager  
+Demo名称：FileManager  
 源码地址：<https://github.com/pro648/BasicDemos-iOS>
 
 参考资料：
@@ -477,4 +477,3 @@ Demo名称:FileManager
 1. [File System Programming Guide](https://developer.apple.com/library/content/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/Introduction/Introduction.html#//apple_ref/doc/uid/TP40010672-CH1-SW1)
 2. [NSFile​Manager](http://nshipster.cn/nsfilemanager/)
 
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
