@@ -1,16 +1,16 @@
-在构建应用程序时，有一个重要的问题是如何在每次启动之间持久化数据，以便重现最后一次关闭应用前的状态。在iOS和OS X上，苹果提供了三种选择：Core Data、*属性列表Property List*和*带键值的编码NSKeyedArchiver*。当涉及到建模、查询、遍历、持久化等复杂的对象图时，Core Data无可替代。但并非所有应用程序都需要查询数据、处理复杂对象图，有时候使用`NSKeyedArchiver`更为简单。
+在构建应用程序时，有一个重要的问题是如何在每次启动之间持久化数据，以便重现最后一次关闭应用前的状态。在iOS和OS X上，苹果提供了三种选择：Core Data、属性列表（Property List）和带键值的编码（NSKeyedArchiver）。当涉及到建模、查询、遍历、持久化等复杂的对象图时，Core Data无可替代。但并非所有应用程序都需要查询数据、处理复杂对象图，有时候使用`NSKeyedArchiver`更为简单。
 
-### 使用NSKeyedArchiver
+## 1. 使用NSKeyedArchiver
 
 如果要将各种类型的对象存储到文件中，而不仅仅是字符串、数组、字典类型，利用`NSKeyedArchiver`类创建带健（keyed）的档案来完成将非常灵活。
 
-在带健的档案中，会为每个归档对象提供一个名称，即健。从归档中获取该对象时，是根据这个健来检索的。这样，就可以按照任意顺序将对象写入归档并进行检索。另外，如果向类中添加了新的实例变量或删除了实例变量，程序也可以进行处理。
+在带健的档案中，会为每个归档对象提供一个名称，即健（key）。根据这个key可以从归档中检索该对象。这样，就可以按照任意顺序将对象写入归档并进行检索。另外，如果向类中添加了新的实例变量或删除了实例变量，程序也可以进行处理。
 
 `NSKeyedArchiver`存储在硬盘上的数据是二进制格式：
 
 ![BinaryData](images/KeyedArchiverBinaryData.png)
 
-你可以通过文本编辑器打开二进制文件，但一般来说没有必要。二进制文件是为计算机而设计，比纯文本文件占用磁盘空间小，并且应用程序加载速度也很快。例如，*Interface Builder*通常以二进制格式存储NIB文件。
+你可以通过文本编辑器打开二进制文件，但一般来说没有必要。二进制文件是为计算机而设计，比纯文本文件占用磁盘空间小，并且加载速度也更快。例如，*Interface Builder*通常以二进制格式存储NIB文件。
 
 下面我们结合代码来学习归档与解档：
 
@@ -129,7 +129,7 @@
 
 ![A](images/KeyedArchiverA.gif)
 
-### 编码方法和解码方法
+## 2. 编码方法和解码方法
 
 前面我们说过，对于`NSString`、`NSArray`等基本的Objective-C类对象，都可以直接使用`NSKeyedArchiver`和`NSKeyedUnarchiver`进行归档和解档。而对于其他类型的对象，则必须告知系统如何编码你的对象，以及如何解码。这时你的类必须遵守`NSCoding`协议，该协议只有两个必须实现的方法`encodeWithCoder: `和`initWithCoder: `。
 
@@ -180,8 +180,8 @@
 
 上述代码的分步说明如下：
 
-1. 该程序向编码方法`encodeWithCoder: `传入一个`NSCoder`对象作为参数。由于`Person`类直接继承自`NSObject`，所以无需担心编码继承的实例变量。如果的确担心，并且知道类的父类符合`NSCoding`协议的要求，那么在编码方法开始处添加`[super encodeWithCoder: encoder]`，确保继承的实例变量也被编码。另外，不同类型对象使用不同编码方法。如果编码`NSString`类型对象，使用`encodeObject: forKey: `方法，如果编码`NSInteger`类型对象，使用`encodeInteger: forKey: `方法。这里的键名是任意的，只要跟解码时的一致即可。为防止子类和父类使用相同键而导致冲突，可以像这里定义的一样，制定键名时将类名放在键名前加以区分。
-2. 解码过程与编码刚好相反。传递给`initWithCoder: `的参数也是`NSCoder`对象，不用担心这个参数，只要记住它是想要从归档中提取的对象即可。如果担心解码继承的实例变量，且该父类遵守`NSCoding`协议，可以用`self = [super initWithCoder: decoder];`开始解码方法。传递编码时相同的键就可以解码。
+1. 该程序向编码方法`encodeWithCoder: `传入一个`NSCoder`对象作为参数。由于`Person`类直接继承自`NSObject`，所以无需担心编码继承的实例变量。如果的确担心，并且知道类的父类符合`NSCoding`协议，那么在编码方法开始处添加`[super encodeWithCoder: encoder]`，确保继承的实例变量也被编码。另外，不同类型对象使用不同编码方法。如果编码`NSString`类型对象，使用`encodeObject: forKey: `方法，如果编码`NSInteger`类型对象，使用`encodeInteger: forKey: `方法。这里的键名是任意的，只要跟解码时的一致即可。为防止子类和父类使用相同键而导致冲突，可以像这里定义的一样，制定键名时将类名放在键名前加以区分。
+2. 解码过程与编码刚好相反。传递给`initWithCoder: `的参数也是`NSCoder`对象，不用担心这个参数，只要记住它是想要从归档中提取的对象即可。如果担心解码继承的实例变量，且该父类遵守`NSCoding`协议，可以用`self = [super initWithCoder: decoder];`开始解码方法。只要键与编码时相同就可以解码。
 
 进入`ViewController.m`方法，导入`Person.h`，并在接头部分添加以下属性：
 
@@ -204,7 +204,7 @@
     // 1.把当前文本框内文本传送给person。
     [self.person setName:self.nameArchiver.text age:[self.ageArchiver.text integerValue]];
     
-    // 2.使用initFoWritingWithMutableData: 方法归档内容至mutableData。
+    // 2.使用initForWritingWithMutableData: 方法归档内容至mutableData。
     NSMutableData *mutableData = [NSMutableData data];
     NSKeyedArchiver *archiver = [[NSKeyedArchiver alloc] initForWritingWithMutableData:mutableData];
     [archiver encodeObject:self.person forKey:@"person"];
@@ -249,13 +249,13 @@
 
 运行app，可以像之前一样对文本框内容进行归档、解档。
 
-如果想要了解属性列表及通过代码练习，可以查看这篇文章：[iOS数据持久化](https://github.com/pro648/tips/wiki/iOS%E6%95%B0%E6%8D%AE%E6%8C%81%E4%B9%85%E5%8C%96)。
+如果想要了解属性列表及通过代码练习，可以查看这篇文章：[使用偏好设置、属性列表、归档解档保存数据、恢复数据](https://github.com/pro648/tips/wiki/使用偏好设置、属性列表、归档解档保存数据、恢复数据)。
 
 > 你也可以尝试注释掉`Person.m`中的编码方法和解码方法再次运行demo，点击按钮时会在控制台看到出错消息。
 
 你也可以通过添加观察者，在应用程序进入后台时（通知为UIApplicationDidEnterBackgroundNotifiaction)归档文件，这样即使app被终止，数据也不会丢失。你可以自行完成，如果遇到问题，可以通过文章底部网址获取源码查看。
 
-### 使用归档程序复制对象
+## 3. 使用归档程序复制对象
 
 可以使用归档功能实现深复制，可以将对象归档到一个缓冲区，然后把它从缓冲区解归档，这样就实现了深复制。如下所示：
 
@@ -268,7 +268,9 @@
 
 如果你对其是否进行了深复制有疑惑，可以通过修改其中一个数组的元素，查看另一个数组内元素是否改变来验证。
 
-### 三种归档方法的区别
+> 深入了解深复制、浅复制，查看[深复制、浅复制、copy、mutableCopy](https://github.com/pro648/tips/wiki/深复制、浅复制、copy、mutableCopy)这篇文章。
+
+## 4. 三种归档方法的区别
 
 在这篇文章中使用了`archiveRootObject: toFile: `、`initForWritingWithMutableData: `和`archivedDataWithRootObject: `三种类型归档方法，它们区别如下：
 
@@ -287,4 +289,4 @@ Demo名称:KeyedArchiver
 2. [Differences with archiveRootObject:toFile: and writeToFile:](https://stackoverflow.com/questions/16077192/differences-with-archiverootobjecttofile-and-writetofile)
 3. [Saving Application Data](http://cocoadevcentral.com/articles/000084.php)
 
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
+
