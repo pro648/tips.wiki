@@ -1,6 +1,6 @@
-### 1. 属性中`copy`与`strong`特性的区别
+## 1. 属性中`copy`与`strong`特性的区别
 
-在开始学习*浅复制 Shallow Copy*、*深复制 Deep Copy*之前，先了解下属性中`copy`与`strong`特性的区别。
+在开始学习浅复制（Shallow Copy）、深复制（Deep Copy）之前，先了解下属性中`copy`与`strong`特性的区别。
 
 `copy`特性如下：
 
@@ -18,7 +18,7 @@
 
 > 如果想要对属性中特性进行更全面了解，可以查看 [iOS中定义属性时的atomic、nonatomic、copy、assign、strong、weak等几个特性的区别](https://github.com/pro648/tips/wiki/iOS%E4%B8%AD%E5%AE%9A%E4%B9%89%E5%B1%9E%E6%80%A7%E6%97%B6%E7%9A%84atomic%E3%80%81nonatomic%E3%80%81copy%E3%80%81assign%E3%80%81strong%E3%80%81weak%E7%AD%89%E5%87%A0%E4%B8%AA%E7%89%B9%E6%80%A7%E7%9A%84%E5%8C%BA%E5%88%AB) 这篇文章。
 
-### 2.浅复制与深复制
+## 2. 浅复制与深复制
 
 对象的拷贝有浅复制和深复制两种方式。浅复制只复制指向对象的指针，并不复制对象本身；深复制是直接复制整个对象到另一块内存中。即浅复制是复制指针，深复制是复制内容。
 
@@ -26,13 +26,13 @@ NSObject提供了`copy`和`mutableCopy` 方法，`copy`复制后对象是不可�
 
 下面针对非集合类、集合类对象的深复制、浅复制进行说明。
 
-#### 2.1 非集合类对象的`copy`与`mutableCopy`
+### 2.1 非集合类对象的`copy`与`mutableCopy`
 
 非集合类对象指的是`NSString`、`NSNumber`之类的对象，深复制会复制引用对象的内容，而浅复制只复制引用这些对象的指针。因此，如果对象A被浅复制到对象B，对象B和对象A引用的是同一内存地址的实例变量或属性。
 
 ![ObjectCopying](images/CopyObjectCopying.png)
 
-##### 2.1.1 不可变对象的`copy`与`mutableCopy`
+#### 2.1.1 不可变对象的`copy`与`mutableCopy`
 
 创建一个*Single View Application*模板的demo，demo名称为*copy&mutableCopy*。进入`ViewController.m`，在实现部分添加以下方法。
 
@@ -80,7 +80,7 @@ Memory location of stringMutableCopy = 0x600000072000
 
 可以看到，`string`、`stringB`和`stringCopy`内存地址一致，即指向的是同一块内存区域，进行了浅复制操作。而`stringMutableCopy`与另外三个变量内存地址不同，系统为其分配了新内存，即进行了深复制操作。
 
-##### 2.1.2 可变对象的`copy`与`mutableCopy`
+#### 2.1.2 可变对象的`copy`与`mutableCopy`
 
 继续在实现部分添加以下方法，并记得在`viewDidLoad`中调用。
 
@@ -131,7 +131,7 @@ Memory location of
 [mutableObject mutableCopy]	;	// 深复制
 ```
 
-#### 2.2 容器类对象的深复制、浅复制
+### 2.2 容器类对象的深复制、浅复制
 
 容器类对象指`NSArray`、`NSDictionary`等。容器类对象的深复制、浅复制如下图所示：
 
@@ -139,7 +139,7 @@ Memory location of
 
 对于容器类，需要探讨的是复制后容器内元素的变化，而非容器本身内存地址是否发生了变化。
 
-##### 2.2.1 容器类对象的浅复制
+#### 2.2.1 容器类对象的浅复制
 
 有许多方法可以对集合进行浅复制。当对集合进行浅复制时，将复制原始集合中元素指针到新的集合，即原始集合中元素引用计数加一。
 
@@ -208,7 +208,7 @@ Contents of
 
 观察数组内元素，发现修改`myArray2`数组内第一个元素，四个数组第一个元素都发生了改变，所以这里只进行了浅复制。
 
-##### 2.2.2 容器类对象的深复制
+#### 2.2.2 容器类对象的深复制
 
 有两种方式对容器类对象进行深复制：
 
@@ -220,7 +220,7 @@ Contents of
 `copyWithZone: ` 产生的是浅复制，所以，这种方法只能产生*一层深复制 one-level-deep copy*，如果集合内元素仍然是集合，则子集合内元素不会被深复制，只对子集合内元素指针进行复制。
 
 > 如果集合内元素为不可变对象，发送`copyWithZone: `消息后进行指针复制，该对象仍然不可变，因此只进行指针复制即可满足需求。
-> 
+>
 > 如果集合内元素为可变对象，发送`copyWithZone: `消息后进行的是内容复制，复制后该元素不可变，此时，完成了一层深复制。
 
 把[上面](#YES)代码注释2部分中，`initWithArray: copyItems: `第二个参数修改为`YES`，注释4中输出部分修改为输出数组第一个元素内存地址。更新后如下：
@@ -243,7 +243,7 @@ Contents of
     NSMutableString *tempString = myArray2.firstObject;
     [tempString appendString:@"Color"];
     
-    // 4.输出四个数组内存地址，输出四个数组。
+    // 4.输出数组内第一个元素内存地址，输出四个数组。
     NSLog(@"Memory location of \n myArray1.firstObject = %p, \n myArray2.firstObject %p, \n myMutableArray3.firstObject %p, \n myArray4.firstObject %p",myArray1.firstObject, myArray2.firstObject, myMutableArray3.firstObject, myArray4.firstObject);
     NSLog(@"Contents of \n myArray1 %@, \n myArray2 %@, \n myMutableArray3 %@, \n myArray4 %@",myArray1, myArray2, myMutableArray3, myArray4);
 }
@@ -282,7 +282,7 @@ Contents of
 
 可以看到`myArray4`数组内第一个元素与其它数组第一个元素内存地址不同，即进行了一层深复制。
 
-> 这种对集合进行深复制的方法，对其它类型集合也有效。如词典中`initWithDictionary: withItems: `，只需要把第二个参数设置为`YES`。
+> 这种对集合进行深复制的方法，对其它类型集合也有效。如词典中`initWithDictionary: withItems: `方法。
 
 如果你的数组内元素是另一个数组，想要进行完全深复制，可以使用归档、解归档方法。使用该方法时，归档对象要遵守`NSCoding`协议。如果你对归档不熟悉，可以查看我的另一篇文章：[数据存储之归档解档 NSKeyedArchiver NSKeyedUnarchiver](https://github.com/pro648/tips/wiki/%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8%E4%B9%8B%E5%BD%92%E6%A1%A3%E8%A7%A3%E6%A1%A3-NSKeyedArchiver-NSKeyedUnarchiver)。
 
@@ -380,7 +380,7 @@ Contents of
 4. `initWithArray: copyItems: `第二个参数为`YES`，此时，所创建数组最外层可变性与初始化的可变性相同，下一层级是不可变的，所有更深层级对象可变性不变。
 5. 归档、解档复制的集合，所有层级的可变性与原始对象相同。
 
-#### 2.3 自定义对象的深复制、浅复制
+### 2.3 自定义对象的深复制、浅复制
 
 自定义的类需要我们自己实现`NSCopying`、`NSMutableCopying`协议，这样才可以调用`copy`和`mutableCopy`方法。
 
@@ -448,7 +448,7 @@ id person = [[[self class] allocWithZone: zone] init];
 
 通过上图可以看到，`person`和`personCopy`内存地址不同，且`person`和`personCopy`中的`name`和`age`属性的值各不相同。
 
-### 3.修改指针指向
+## 3. 修改指针指向
 
 现在看最后一个示例，在`ViewController.m`的实现部分添加以下方法，并在`viewDidLoad`中调用该方法。
 
@@ -493,13 +493,13 @@ a = [[NSString alloc] initWithString:@"pro648"];
 
 > `NSString`与`NSMutableString`的区别主要是：`NSMutableString`对象所指向内存地址中的内容可以被修改，而`NSString`对象所指向内存地址中内容不能被修改，但`NSString`对象不是常量，可以通过为`NSString`对象重新分配一块内存来改变其指向的内容。
 
-### 总结
+## 总结
 
 浅拷贝尽可能少的复制对象，集合的浅拷贝副本只是集合结构的副本，而不是集合内元素的副本。浅拷贝获得的副本与原始集合共享各个元素。
 
 深拷贝复制一切内容。集合的深拷贝会复制集合的结构和元素，但如果集合内元素也是集合，则涉及到一层深拷贝、完全深拷贝。
 
-Demo名称：copy&mutableCopy   
+Demo名称：copy&mutableCopy     
 源码地址：<https://github.com/pro648/BasicDemos-iOS>
 
 参考资料：
@@ -510,4 +510,4 @@ Demo名称：copy&mutableCopy
 4. [What is the difference between a deep copy and a shallow copy?](https://stackoverflow.com/questions/184710/what-is-the-difference-between-a-deep-copy-and-a-shallow-copy)
 
 
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
+
