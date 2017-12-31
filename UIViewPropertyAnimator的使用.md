@@ -15,9 +15,9 @@
     }];
 ```
 
-使用上述类方法操纵动画过程中，`firstView`和`secondView`两个视图将暂时禁用用户交互，即用户不能与正在运行动画的视图交互。如果想要实现更复杂的功能，需要使用`CoreAnimation`框架。虽然使用`CoreAnimation`框架可以对动画进行暂停、恢复、停止等操作，但会产生大量代码，需要大量工作，在iOS 10之前，可以使用[pop](https://github.com/facebook/pop)一类的第三方库。
+使用上述类方法操纵动画过程中，`firstView`和`secondView`两个视图将暂时禁用用户交互，即用户不能与正在运行动画的视图交互。如果想要实现更复杂的功能，需要使用`CoreAnimation`框架。虽然使用`CoreAnimation`框架可以对动画进行暂停、恢复、停止等操作，但会产生大量代码，需要大量工作，可以使用[pop](https://github.com/facebook/pop)一类的第三方库。
 
-### UIViewPropertyAnimator
+## 1. UIViewPropertyAnimator
 
 在iOS 10，Apple在`UIKit`中增加了`UIViewPropertyAnimator`类，使用该类实现的动画可以在结束前进行暂停、恢复、停止等操作。`UIViewPropertyAnimator`类对象通过操作视图的属性来产生所需动画，但不是所有属性的改变都会产生动画，可产生动画的属性包括`frame`、`center`、`alpha`和`transform`。
 
@@ -31,9 +31,9 @@ Inactive状态是animator的初始状态。每一个新创建的animator均处�
 
 调用`stopAnimation: `方法后，将停止所有正在运行的动画，并将相应视图属性的值更新为调用`stopAnimation: `方法时的值。当`stopAnimation: `参数为`YES`时，animator状态直接改变为`UIViewAnimatingStateInactive`，且不再执行任何动作；当`stopAnimation: `参数为`NO`时，animator状态改变为`UIViewAnimatingStateStopped`，随后，可以调用`finishAnimationAtPosition: `方法执行animator的最终动作。例如，执行completion块。对`finishAnimationAtPosition: `方法的调用不是必须的，也可以在调用`finishAnimationAtPosition: `方法前先执行其它动画。
 
-`UIViewImplicitlyAnimating`协议用于在动画进行过程中修改动画，如添加动画`addAnimations: `、completion块`addCompletion: `等。
+`UIViewImplicitlyAnimating`协议用于在动画进行过程中修改动画，如添加动画`addAnimations: `、添加completion块`addCompletion: `等。
 
-### 示例1
+## 2. 示例1
 
 下面通过一个demo来学习`UIViewPropertyAnimator`。
 
@@ -245,7 +245,7 @@ Inactive状态是animator的初始状态。每一个新创建的animator均处�
 
 ![Animator](images/PropertyAnimatorAnimator.gif)
 
-### 示例2
+## 3. 示例2
 
 `UIViewPropertyAnimator`除了可以使用原有的`UIViewAnimationCurve`时间曲线函数，还新增了`UISpringTimingParameters`、`UICubicTimingParameters`两个时间曲线函数。
 
@@ -297,7 +297,7 @@ Inactive状态是animator的初始状态。每一个新创建的animator均处�
 }
 ```
 
-#### UIViewAnimationCurve
+### 3.1 UIViewAnimationCurve
 
 UIViewAnimationCurve时间曲线函数分为`UIViewAnimationCurveEaseInOut`、`UIViewAnimationCurveEaseIn`、`UIViewAnimationCurveEaseOut`和`UIViewAnimationCurveLinear`四种。
 
@@ -372,7 +372,7 @@ UIViewAnimationCurve时间曲线函数分为`UIViewAnimationCurveEaseInOut`、`U
 - UIViewAnimationCurveEaseOut：动画开始时速度很快，在结束前开始减速。
 - UIViewAnimationCurveLinear：在动画持续时间内，动画匀速运行。
 
-#### UICubicTimingParameters
+### 3.2 UICubicTimingParameters
 
 `UICubicTimingParameters`允许通过多个控制点来定义三阶贝塞尔曲线，该贝塞尔时间曲线起点为(0,0)，终点为(1,1)，曲线形状由两个控制点决定。每个时间点线的斜率定义了此时动画速度。曲线越陡峭，动画运行速度越快；曲线越平缓，动画运行速度越慢。
 
@@ -433,7 +433,7 @@ UIViewAnimationCurve时间曲线函数分为`UIViewAnimationCurveEaseInOut`、`U
 
 ![CubicParameters](images/PropertyAnimatorCubicParameters.gif)
 
-#### UISpringTimingParameters
+### 3.3 UISpringTimingParameters
 
 由`UISpringTimingParameters`提供的时间曲线会让动画行为与弹簧相似。视图会加速向目标点运动，然后围绕该目标点震荡，直到停止。
 
@@ -496,7 +496,7 @@ UIViewAnimationCurve时间曲线函数分为`UIViewAnimationCurveEaseInOut`、`U
 
 ![snap](images/Dynamics4UISnapBehavior.gif)
 
-Demo名称:PropertyAnimator  
+Demo名称：PropertyAnimator  
 源码地址：<https://github.com/pro648/BasicDemos-iOS>
 
 参考资料：
@@ -505,4 +505,3 @@ Demo名称:PropertyAnimator
 2. [iOS 10 Day by Day :: Day 4 :: UIViewPropertyAnimator](https://www.shinobicontrols.com/blog/ios-10-day-by-day-day-4-uiviewpropertyanimator)
 3. [QUICK GUIDE: ANIMATIONS WITH UIVIEWPROPERTYANIMATOR](http://www.thinkandbuild.it/quick-guide-animations-with-uiviewpropertyanimator/)
 
-欢迎更多指正：<https://github.com/pro648/tips/wiki>
