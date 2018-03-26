@@ -10,6 +10,8 @@
 
 [[alpha、clearColor、opaque、hidden你能分清吗]]
 
+[[setNeedsLayout VS layoutIfNeeded]]
+
 [[一篇文章学会typedef enum、NS_ENUM、NS_OPTIONS和移位1 << 0|一篇文章学会typedef-enum、NS_ENUM、NS_OPTIONS和移位1----0]]
 
 [[UIAlertController的使用]]
