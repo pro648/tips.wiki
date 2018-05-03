@@ -2,8 +2,6 @@
 
 [[属性中copy、assign、strong、weak等的区别|iOS中定义属性时的atomic、nonatomic、copy、assign、strong、weak等几个特性的区别]]
 
-[[Segue几种类型的区别|Segue几种类型(Show、Show Detail、Present modally、Present as Popover)的区别]]
-
 [[深复制、浅复制、copy、mutableCopy]]
 
 [[正则表达式possessive、greediness和laziness区别]]
