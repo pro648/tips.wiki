@@ -16,6 +16,8 @@
 
 [[UIAlertController的使用]]
 
+[[UIPageViewController的使用]]
+
 [[UIScrollView的用法]]
 
 [[在UIScrollView、UICollectionView和UITableView中添加UIRefreshControl实现下拉刷新]]
