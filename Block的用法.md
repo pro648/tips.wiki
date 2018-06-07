@@ -39,6 +39,34 @@ Block声明的语法和C函数非常相似，不同之处在于block有*脱字�
 
 可以看到，最后一个块的参数名称被省略掉了。事实上，为块的参数添加名称仅有助于开发人员记住其用途，编译器会忽略参数名称。所以，上面所有块声明中的参数名称都可以省略。
 
+如果块的参数为空，声明时应将其声明为void类型。如果将其声明为如下类型：
+
+```
+    void (^pro)();
+```
+
+则表示参数未指定，而非没有参数。另外，在Xcode 9中这样声明block会收到*This block declaration is not a prototype*的警告。
+
+这样声明的块可以通过以下方式调用：
+
+```
+    void(^pro)() = ...
+    
+    pro();
+    pro(3);
+    pro(@"648");
+```
+
+这样会很容易产生bug。因此声明没有参数的块时，我们应该这样声明：
+
+```
+    void(^pro)(void);
+```
+
+Apple在自身的API中，并没有完全遵照这样的规则，也可能是基于兼容性考虑，其并没有更新旧有的API。在使用新API前，Xcode中的警告会一直存在。但你可以通过*Build Settings*关闭该提醒：
+
+![BlockVoid](images/BlockWarn.png)
+
 ### 2.2 Block变量的定义
 
 Block的定义遵循以下语法：
@@ -493,3 +521,4 @@ Demo名称：Block
 1. [Working with Blocks](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithBlocks/WorkingwithBlocks.html)
 2. [Introduction to Objective-C Blocks](https://www.appcoda.com/objective-c-blocks-tutorial/)
 3. [一篇文章看懂iOS代码块Block](http://www.jianshu.com/p/14efa33b3562#)
+4. [“This function declaration is not a prototype” warning in Xcode 9](https://stackoverflow.com/questions/44473146/this-function-declaration-is-not-a-prototype-warning-in-xcode-9)
