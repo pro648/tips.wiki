@@ -321,5 +321,5 @@ end
 
 但需要注意的是，一定要把`Podfile`文件和`Podfile.lock`文件加入版本控制。
 
-最后，CocoaPods除了将开源库添加到你的项目外，还可以管理私有库，点击[这里](https://guides.cocoapods.org/making/private-cocoapods.html)查看具体添加步骤。
+最后，CocoaPods除了将开源库添加到你的项目外，还可以创建公开、私有pod，具体方法可以查看[使用CocoaPods创建公开、私有pod](https://github.com/pro648/tips/wiki/%E4%BD%BF%E7%94%A8CocoaPods%E5%88%9B%E5%BB%BA%E5%85%AC%E5%BC%80%E3%80%81%E7%A7%81%E6%9C%89pod)这篇文章。
 
