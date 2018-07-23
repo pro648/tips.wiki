@@ -24,6 +24,8 @@
 
 [[UICollectionView及其新功能drag and drop]]
 
+[[Today Extension(widget)的使用]]
+
 [[手势控制：点击、滑动、平移、捏合、旋转、长按、轻扫]]
 
 [[Auto Layout的使用]]
