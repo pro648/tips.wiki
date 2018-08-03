@@ -715,9 +715,9 @@ iOS 11增加了系统范围的*拖放操作drag and drop*，让用户可以快�
 
 1. 枚举coordinator的`items`属性。
 2. 不同类型item，采取不同接收方法：
- - 如果item的`sourceIndexPath`存在，则item始于集合视图，可以使用*批量更新batch update*从当前位置删除item，插入到新的位置。
- - 如果item的`localObject`属性存在，则item始于app其它位置，必须插入item到数据模型。
- - 前面两种均不满足时，使用`NSItemProvider`的`itemProvider`属性，异步提取数据，插入到数据模型。
+   - 如果item的`sourceIndexPath`存在，则item始于集合视图，可以使用*批量更新batch update*从当前位置删除item，插入到新的位置。
+   - 如果item的`localObject`属性存在，则item始于app其它位置，必须插入item到数据模型。
+   - 前面两种均不满足时，使用`NSItemProvider`的`itemProvider`属性，异步提取数据，插入到数据模型。
 3. 更新数据模型，删除、插入collection view中item。
 
 继续在`ViewController.m`中添加以下代码：
@@ -757,9 +757,11 @@ iOS 11增加了系统范围的*拖放操作drag and drop*，让用户可以快�
             [self.simpleModel.model[destinationIndexPath.section] insertObject:imageName atIndex:destinationIndexPath.item];
 
             // 更新collectionView。
-            [collectionView deleteItemsAtIndexPaths:@[sourceIndexPath]];
-            [collectionView insertItemsAtIndexPaths:@[destinationIndexPath]];
+            [collectionView moveItemAtIndexPath:sourceIndexPath toIndexPath:destinationIndexPath];
         } completion:nil];
+        
+        // 以动画形式移动cell。
+        [coordinator dropItem:coordinator.items.firstObject.dragItem toItemAtIndexPath:destinationIndexPath];
     }
 }
 ```
