@@ -677,7 +677,7 @@ The name of the FIRST child was changed.
 >
 > 可以把多个手动通知嵌套在一起，每个手动通知只能观察到键最新一次的改变。如上面代码，只有2可以观察到改变，1的改变不能观察到。
 
-最后一定要记得移除观察者。如果视图控制器释放前没有移除观察者，释放时app会崩溃。一般添加观察者在`viewDidLoad`方法、`viewWillAppear:`中，移除观察者可以在`observerValueForKeyPath: ofObject: change: context: `处理完通知后，或`viewWillDisappear:`方法中，也可以在`dealloc`方法中。在这个demo中，我们在`viewWillAppear:`移除观察者。
+最后一定要记得移除观察者。如果视图控制器释放前没有移除观察者，释放时app会崩溃。一般添加观察者在`viewDidLoad`方法、`viewWillAppear:`中，移除观察者可以在`observerValueForKeyPath: ofObject: change: context: `处理完通知后，或`viewWillDisappear:`方法中，也可以在`dealloc`方法中。在这个demo中，我们在`viewWillDisappear:`移除观察者。
 
 ```
 - (void)viewWillDisappear:(BOOL)animated

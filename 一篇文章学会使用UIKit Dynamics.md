@@ -819,7 +819,7 @@ static CGFloat const ThrowingVelocityPadding = 15;
 
 ![push](images/Dynamics3UIPushBehavior.gif)
 
-## 5. 吸附行为`UISanpBehavior`
+## 5. 吸附行为`UISnapBehavior`
 
 使用`UISnapBehavior`可以把视图吸附到一个新位置，视图移动的过程就像受弹簧拉力而动。在这一部分，我们将通过点击屏幕将视图吸附到点击处。
 
