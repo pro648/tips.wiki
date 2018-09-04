@@ -125,10 +125,10 @@ Memory location of
 用代码表示如下：
 
 ```
-[immutableObject copy];			// 浅复制
-[immutableObject mutableCopy];	        // 深复制
-[mutableObject copy];			// 深复制
-[mutableObject mutableCopy]	;	// 深复制
+[immutableObject copy];                 // 浅复制
+[immutableObject mutableCopy];          // 深复制
+[mutableObject copy];                   // 深复制
+[mutableObject mutableCopy];            // 深复制
 ```
 
 ### 2.2 容器类对象的深复制、浅复制
@@ -159,7 +159,7 @@ Memory location of
     // 2.进行浅复制。
     NSArray *myArray2 = [myArray1 copy];
     NSMutableArray *myMutableArray3 = [myArray1 mutableCopy];
-    NSArray *myArray4 = [[NSArray alloc] initWithArray:myArray1 copyItems:NO];
+    NSArray *myArray4 = [[NSArray alloc] initWithArray:myArray1];
     
     // 3.修改myArray2的第一个元素。
     NSMutableString *tempString = myArray2.firstObject;
@@ -223,7 +223,7 @@ Contents of
 >
 > 如果集合内元素为可变对象，发送`copyWithZone: `消息后进行的是内容复制，复制后该元素不可变，此时，完成了一层深复制。
 
-把[上面](#YES)代码注释2部分中，`initWithArray: copyItems: `第二个参数修改为`YES`，注释4中输出部分修改为输出数组第一个元素内存地址。更新后如下：
+把[上面](#YES)代码注释2部分中，`initWithArray:`修改为`initWithArray:copyItems: `方法，`flag`参数传入`YES`，注释4中输出部分修改为输出数组第一个元素内存地址。更新后如下：
 
 ```
 // 4.容器类一层深复制
