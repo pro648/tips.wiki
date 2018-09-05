@@ -1,3 +1,5 @@
+![Mind](images/UserNotificationsMind.png)
+
 无论设备处于锁定状态还是使用中，都可以使用通知提供及时、重要的信息。无论app处于foreground、background或suspended状态，都可以使用通知发送信息。例如：体育类app可以使用通知告诉用户最新比分，还可以使用通知告诉app下载数据更新界面。通知的方式有显示横幅(banner)、播放声音和标记应用程序图标。
 
 ![User Notifications](images/UserNotifications.png)
@@ -27,9 +29,17 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     }
 ```
 
-在上面代码中请求使用横幅(alert)、徽标(badge)、声音、驾驶模式通知(carPlay)四种权限。app第一次请求通知权限时，系统会弹窗提醒，并记录用户的响应。随后再次申请通知权限时，系统将不再提示用户。
+在上面代码中请求使用横幅(alert)、徽标(badge)、声音、驾驶模式通知(carPlay)四种权限。
 
-![Notifications Prompt](images/UserNotificationsPrompt.png)
+![Interaction Type](images/UserNotificationsInteractionType.png)
+
+app第一次请求通知权限时，系统会弹窗提醒，并记录用户的响应。随后再次申请通知权限时，系统将不再提示用户。
+
+![NotificationsPrompt](images/UserNotificationsProm.png)
+
+
+
+
 
 `UNUserNotificationCenter`用于管理app和app extension通知相关任务。你可以在任意线程同时调用该方法，该方法会根据任务发起时间串行执行。
 
@@ -322,7 +332,7 @@ Device Token:7720b86184fa24100375f2e773b9bd201130eb41aaf2a28fae1157593d1592f0
 
 现在，你收到了第一条远程通知。
 
-![Initial Push](images/UserNotificationsInitialPush.png)
+![Initial Push](images/UserNotificationsInitial.png)
 
 ## 4. Payload
 
