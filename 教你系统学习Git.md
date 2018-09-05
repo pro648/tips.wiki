@@ -36,6 +36,7 @@ Git是目前最流行的版本管理系统，也是最先进的分布式版本�
  - 10.3 [Reset使用方法](#10.3)
  - 10.4 [修改最后的提交](#10.4)
  - 10.5 [修改多个提交信息](#10.5)
+ - 10.6 [删除未跟踪文件](#10.6)
 11. [撤销公共分支上提交](#11)
 12. [使用pull request](#12)
 13. [标签管理](#13)
@@ -734,7 +735,25 @@ index 582c321,6630dce..0000000
 
 ```
 $ git stash
+// 等同于
+$ git stash push
 ```
+> Git 2.13.1版本添加了`git stash push`命令，用来替换`git stash save`命令。在2.16版本已不推荐使用`git stash save`命令。
+
+使用`git stash`保存的工作，默认使用下面名称格式：
+
+```
+stash@{1}: WIP on master: 74b93dd Initial commit
+```
+
+保存更改时，还可以使用更具说明性描述：
+
+```
+$ git stash push -m "保存内容的说明"
+// 保存内容如下：
+stash@{0}: On master: 保存内容的说明
+```
+
 临时保存所有文件的更改，包括未跟踪文件更改：
 
 ```
@@ -778,6 +797,26 @@ $ git stash clear
 ```
 $ git stash pop stash@{n}
 ```
+
+列出指定储藏文件变化：
+
+```
+$ git stash show stash@{n}
+```
+
+列出指定储藏内容变化：
+
+```
+$ git stash show -p stash@{n}
+```
+
+使用指定stash创建分支，并删除该stash：
+
+```
+$ git stash branch <branchname> stash@{n}
+```
+
+> 如果运行`git stash push`的分支已经发生了变化，运行`git stash apply`会因冲突而失败。该命令会以运行`git stash`时HEAD commit为基础，创建<branchname>分支并恢复至储藏时的状态。
 
 > 所有可以附带`stash@{n}`选项的命令，没有附带`stash@{n}`选项时均使用最近一次储藏。
 
@@ -1778,6 +1817,50 @@ $ git log -4 --pretty=oneline --abbrev-commit
 > 1. `git checkout -- <file>`丢弃工作目录中`file`文件的修改。
 > 2. `git checkout <commit> -- <file>`：用`commit`快照中`file`文件更新当前工作目录、暂存区中`file`文件。
 > 3. `git reset --hard <commit>`：移动HEAD所指向的分支，使分支指向`commit`，并用`commit`快照的内容更新暂存区、工作目录；忽略掉`commit`一项后，自动用HEAD快照内容更新暂存区、工作目录。
+
+<a id="10.6">
+
+</a>
+
+### 10.6 删除未跟踪文件
+
+`git clean`命令从当前目录开始递归删除不受版本控制的文件。若附带了路径参数，则只有对应路径内文件会被清理。
+
+显示哪些文件将被删除：
+
+```
+$ git clean -n
+// 或
+$ git clean --dry-run
+```
+
+Git中`clean.requireForec`配置默认为`true`，如果没有设置为`false`，`git clean`命令不会删除任何文件或目录，除非附带了`-f`、`-n`或`-i`参数。除非使用两个`-f`，否则Git不会删除`.git`下子目录内容。删除未跟踪文件：
+
+```
+$ git clean -f
+// 或
+$ git clean --force
+```
+
+删除未跟踪目录和文件：
+
+```
+$ git clean -d -f
+// 或
+$ git clean -fd
+```
+
+不使用`.gitignore`和$GIT_DIR/info/exclude中的规则，但使用ignore规则中的`-e`参数，删除所有未跟踪文件，包含编译产生的文件。该命令和`git reset`命令组合使用，可以生成一个干净的编译环境。如下：
+
+```
+$ git clean -x
+```
+
+移除所有被忽略的文件，但保留手动创建的文件，这样有助于从头构建所有内容。如下：
+
+```
+$ git clean -X
+```
 
 <a id="11">
 
