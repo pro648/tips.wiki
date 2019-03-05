@@ -35,7 +35,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 app第一次请求通知权限时，系统会弹窗提醒，并记录用户的响应。随后再次申请通知权限时，系统将不再提示用户。
 
-![NotificationsPrompt](images/UserNotificationsProm.png)
+![NotificationsPrompt](images/UserNotificationsProm.PNG)
 
 
 
@@ -332,7 +332,7 @@ Device Token:7720b86184fa24100375f2e773b9bd201130eb41aaf2a28fae1157593d1592f0
 
 现在，你收到了第一条远程通知。
 
-![Initial Push](images/UserNotificationsInitial.png)
+![Initial Push](images/UserNotificationsInitial.PNG)
 
 ## 4. Payload
 
