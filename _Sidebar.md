@@ -52,6 +52,8 @@
 
 [[委托、通知传值的用法与区别]]
 
+[[策略模式 Strategy Pattern]]
+
 [[Block的用法]]
 
 [[Grand Central Dispatch的使用]]
