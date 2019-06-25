@@ -54,6 +54,8 @@
 
 [[策略模式 Strategy Pattern]]
 
+[[备忘录模式 Memento Pattern]]
+
 [[Block的用法]]
 
 [[Grand Central Dispatch的使用]]
