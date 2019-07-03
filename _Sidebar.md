@@ -56,6 +56,8 @@
 
 [[备忘录模式 Memento Pattern]]
 
+[[生成器模式 Builder Pattern]]
+
 [[Block的用法]]
 
 [[Grand Central Dispatch的使用]]
