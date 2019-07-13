@@ -58,6 +58,8 @@
 
 [[生成器模式 Builder Pattern]]
 
+[[MVVM设计模式]]
+
 [[Block的用法]]
 
 [[Grand Central Dispatch的使用]]
