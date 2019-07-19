@@ -60,6 +60,8 @@
 
 [[MVVM设计模式]]
 
+[[工厂模式 Factory Pattern]]
+
 [[Block的用法]]
 
 [[Grand Central Dispatch的使用]]
