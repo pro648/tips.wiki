@@ -62,6 +62,8 @@
 
 [[工厂模式 Factory Pattern]]
 
+[[适配器模式 Adapter Pattern]]
+
 [[Block的用法]]
 
 [[Grand Central Dispatch的使用]]
