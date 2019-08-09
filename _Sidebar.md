@@ -64,6 +64,8 @@
 
 [[适配器模式 Adapter Pattern]]
 
+[[迭代器模式 Iterator Pattern]]
+
 [[Block的用法]]
 
 [[Grand Central Dispatch的使用]]
