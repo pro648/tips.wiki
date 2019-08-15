@@ -66,6 +66,8 @@
 
 [[迭代器模式 Iterator Pattern]]
 
+[[原型模式 Prototype Pattern]]
+
 [[Block的用法]]
 
 [[Grand Central Dispatch的使用]]
