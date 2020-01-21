@@ -80,6 +80,8 @@
 
 [[Grand Central Dispatch的使用]]
 
+[[Timer的使用]]
+
 [[RunLoop从入门到进阶]]
 
 [[多线程简述]]
