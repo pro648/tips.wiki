@@ -8,7 +8,7 @@
 
 [多线程、锁](https://github.com/pro648/tips#%E5%A4%9A%E7%BA%BF%E7%A8%8B%E9%94%81)
 
-[Runtime、Run Loop](https://github.com/pro648/tips#runtimerun-loop)
+[底层原理](https://github.com/pro648/tips#%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86)
 
 [Texture](https://github.com/pro648/tips#texture)
 
